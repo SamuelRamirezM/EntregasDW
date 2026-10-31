@@ -28,7 +28,7 @@
             
             <div>
                 <label>Correo institucional:</label>
-                <input type="email" id="correo_institucional" pattern="[a-z0-9._-]+@unal\.edu\.co" title="La dirección de correo debe terminar en @unal.edu.co" required>
+                <input type="email" id="correo_institucional" pattern="[a-z0-9._\-]+@unal\.edu\.co" title="La dirección de correo debe terminar en @unal.edu.co" required>
             </div>
 
             <br>
@@ -50,6 +50,13 @@
             <div>
                 <label>Semestres cursados:</label>
                 <input type="number" id="semestres_cursados">
+            </div>
+
+            <br>
+
+            <div>
+                <label for="creditos_aprobados">Créditos aprobados:</label>
+                <input type="range" id="creditos_aprobados" name="creditos_aprobados" min="0" max="180" step="1" value="0">
             </div>
 
             <br>
@@ -165,7 +172,7 @@
             <div>
 
                 <label for="correo_docente">Correo institucional</label>
-                <input name="correo_docente" type="email" id="correo_docente" pattern="[a-z0-9._-]+@unal\.edu\.co" title="Debe terminar en @unal.edu.co" required>
+                <input name="correo_docente" type="email" id="correo_docente" pattern="[a-z0-9._\-]+@unal\.edu\.co" title="Debe terminar en @unal.edu.co" required>
 
 
             </div>
