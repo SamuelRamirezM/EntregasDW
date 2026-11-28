@@ -10,46 +10,47 @@
         <meta name="description" content="Portal académico web que centraliza el registro y la consulta de dos tipos de usuarios: alumnos y docentes.">
 
         <title>Registro Estudiante-DocenteTutor</title>
+
     </head>
 
     <body>
 
         <!-- Acá debe ir el código del formulario -->
 
-        <h1>Formulario de registro estudiantes.</h1>
+        <h1 class="FormularioEstudiante">Formulario de registro estudiantes.</h1>
 
-        <form>
+        <form method="post">
             <div>
                 <label for="nombre_completo">Nombre completo:</label>
-                <input id="nombre_completo" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]{2,}" title="Solo letras y espacios, mínimo 2 caracteres" required>
+                <input type="text" id="nombre_completo" pattern="(?=.{2,})[A-Za-zÁÉÍÓÚáéíóúÑñ]+( +[A-Za-zÁÉÍÓÚáéíóúÑñ]+)*" title="Solo letras y espacios, mínimo 2 caracteres" required>
             </div>
 
             <br>
             
             <div>
-                <label>Correo institucional:</label>
+                <label for="correo_institucional">Correo institucional:</label>
                 <input type="email" id="correo_institucional" pattern="[a-z0-9._\-]+@unal\.edu\.co" title="La dirección de correo debe terminar en @unal.edu.co" required>
             </div>
 
             <br>
             
             <div>
-                <label>Contraseña:</label>
+                <label for="contraseña">Contraseña:</label>
                 <input type="password" id="contraseña" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Mínimo 8 caracteres, con una mayúscula, una minúscula y un número" required>
             </div>
 
             <br>
 
             <div>
-                <label>Número de identidad:</label>
-                <input type="number" id="numero_identidad" required>
+                <label for="numero_identidad">Número de identidad:</label>
+                <input type="text" id="numero_identidad" inputmode="numeric" pattern="[0-9]{9,10}" title="Escribe 9 o 10 dígitos" required>
             </div>
 
             <br>
 
             <div>
-                <label>Semestres cursados:</label>
-                <input type="number" id="semestres_cursados">
+                <label for="semestres_cursados">Semestres cursados:</label>
+                <input type="number" id="semestres_cursados" min="1" max="10" required>
             </div>
 
             <br>
@@ -62,7 +63,7 @@
             <br>
 
             <div>
-                <label>Fecha de ingreso:</label>
+                <label for="fecha_ingreso">Fecha de ingreso:</label>
                 <input type="date" id="fecha_ingreso" required>
             </div>
 
@@ -122,19 +123,20 @@
             <br>
 
             <button type="submit">Registrar estudiantes</button>
+            <p role="status"></p>
         
         </form>
 
 <!-- Formulario docente -->
 
-        <h1>Formulario de registro Docentes.</h1>
+        <h1 class="FormularioDocente">Formulario de registro Docentes.</h1>
 
-        <form>
+        <form method="post">
 
             <div>
 
                 <label for="nombre_docente">Nombre</label>
-                <input id="nombre_docente" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]{2,}" title="Solo letras y espacios, mínimo 2 caracteres" required>
+                <input type = "text" id="nombre_docente" pattern="(?=.{2,})[A-Za-zÁÉÍÓÚáéíóúÑñ]+( +[A-Za-zÁÉÍÓÚáéíóúÑñ]+)*" title="Solo letras y espacios, mínimo 2 caracteres" required>
 
             </div>
 
@@ -205,7 +207,7 @@
             <div>
 
                 <label for="Apellidos_docente">Apellidos</label>
-                <input type="text" id="Apellidos_docente" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]{2,}" title="Solo letras y espacios, mínimo 2 caracteres" required>
+                <input type="text" id="Apellidos_docente" pattern="(?=.{2,})[A-Za-zÁÉÍÓÚáéíóúÑñ]+( +[A-Za-zÁÉÍÓÚáéíóúÑñ]+)*" title="Solo letras y espacios, mínimo 2 caracteres" required>
         
             </div>
 
@@ -240,5 +242,23 @@
             <br>
 
             <input type="submit" value="Registrar docente">
+            <p role="status"></p>
 
         </form>
+
+        <script>
+            for (const formulario of document.forms) {
+                const estado = formulario.querySelector('[role="status"]');
+
+                formulario.addEventListener('submit', function (evento) {
+                    evento.preventDefault();
+                    estado.textContent = 'Datos válidos para la demostración.';
+                });
+
+                formulario.addEventListener('input', function () {
+                    estado.textContent = '';
+                });
+            }
+        </script>
+    </body>
+</html>

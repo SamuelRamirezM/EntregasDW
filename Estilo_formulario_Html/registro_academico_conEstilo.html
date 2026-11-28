@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- Formulario:TextInput V_01 -->
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <meta name="author" content="Jaime Luis Osorio Gomez & Samuel Ramirez Munoz">
+        <meta name="description" content="Portal académico web que centraliza el registro y la consulta de dos tipos de usuarios: alumnos y docentes.">
+
+        <title>Registro Estudiante-DocenteTutor</title>
+
+        <style>
+
+            .FormularioEstudiante{
+
+                color:black;
+
+            }
+
+            .FormularioDocente{
+
+                color:steelblue;
+            }
+
+            form{
+
+                background-color:honeydew;
+                border: 2px solid gray;
+                padding: 15px;
+                margin: 35px;
+
+            }
+
+            input[type="email"], 
+            input[type="number"], 
+            input[type="password"], input[type="range"],
+            input[type="date"], select, input[type="text"],
+            textarea{
+
+                display: block;
+                box-sizing: border-box;
+                width: 250px;
+                max-width: 100%;          
+                padding: 6px;          
+                margin-bottom: 10px;   
+                border-radius: 4px; 
+            }
+
+            input[type="file"]{
+                max-width: 100%;
+            }
+
+            @media (max-width: 480px){
+                form{
+                    margin: 16px 0;
+                }
+            }
+
+            button, input[type="submit"]{
+
+                background-color:powderblue;
+                color:black;
+                padding: 10px 20px;     
+                border: none;           
+                border-radius: 4px;
+                cursor: pointer;
+
+            }
+
+            button:hover, input[type="submit"]:hover{
+                
+                color:green;
+            }
+
+            input[type="email"]:user-invalid, 
+            input[type="number"]:user-invalid, 
+            input[type="password"]:user-invalid, input[type="range"]:user-invalid,
+            input[type="date"]:user-invalid, select:user-invalid, input[type="text"]:user-invalid,
+            textarea:user-invalid{
+
+                border: 2px solid red;
+                
+
+            }
+
+            input[type="email"]:user-valid, 
+            input[type="number"]:user-valid, 
+            input[type="password"]:user-valid, input[type="range"]:user-valid,
+            input[type="date"]:user-valid, select:user-valid, input[type="text"]:user-valid,
+            textarea:user-valid{
+
+                border: 2px solid green;
+                
+
+            }
+
+
+        </style>
+
+    </head>
+
+    <body>
+
+        <!-- Acá debe ir el código del formulario -->
+
+        <h1 class="FormularioEstudiante">Formulario de registro estudiantes.</h1>
+
+        <form method="post">
+            <div>
+                <label for="nombre_completo">Nombre completo:</label>
+                <input type="text" id="nombre_completo" pattern="(?=.{2,})[A-Za-zÁÉÍÓÚáéíóúÑñ]+( +[A-Za-zÁÉÍÓÚáéíóúÑñ]+)*" title="Solo letras y espacios, mínimo 2 caracteres" required>
+            </div>
+
+            <br>
+            
+            <div>
+                <label for="correo_institucional">Correo institucional:</label>
+                <input type="email" id="correo_institucional" pattern="[a-z0-9._\-]+@unal\.edu\.co" title="La dirección de correo debe terminar en @unal.edu.co" required>
+            </div>
+
+            <br>
+            
+            <div>
+                <label for="contraseña">Contraseña:</label>
+                <input type="password" id="contraseña" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Mínimo 8 caracteres, con una mayúscula, una minúscula y un número" required>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="numero_identidad">Número de identidad:</label>
+                <input type="text" id="numero_identidad" inputmode="numeric" pattern="[0-9]{9,10}" title="Escribe 9 o 10 dígitos" required>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="semestres_cursados">Semestres cursados:</label>
+                <input type="number" id="semestres_cursados" min="1" max="10" required>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="creditos_aprobados">Créditos aprobados:</label>
+                <input type="range" id="creditos_aprobados" name="creditos_aprobados" min="0" max="180" step="1" value="0">
+            </div>
+
+            <br>
+
+            <div>
+                <label for="fecha_ingreso">Fecha de ingreso:</label>
+                <input type="date" id="fecha_ingreso" required>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="si">Beneficiario beca</label>
+                <input type="checkbox" id="si" value="si" name="beca">
+            </div>
+
+            <br>
+
+            <div>
+                <label>Nivel de estudio:</label>
+
+                <label for="pregrado">Pregrado</label>
+                <input type="radio" id="pregrado" value="pregrado" name="nivel_estudio" required>
+
+                <label for="posgrado">Posgrado</label>
+                <input type="radio" id="posgrado" value="posgrado" name="nivel_estudio" required>
+            </div>
+            
+            <br>
+
+            <div>
+                <label for="pertenencia_etnica">Pertenencia étnica:</label>
+                <input type="text" id="pertenencia_etnica" list="lista_etnias" placeholder="Otro...¿Cuál?">
+                <datalist id="lista_etnias">
+                    <option value="Indigena">Indigena</option>
+                    <option value="Afrocolombiano">Afrocolombiano</option>
+                    <option value="Rom">Rom</option>
+                    <option value="Gitano">Gitano</option>
+                </datalist>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="actividades_extracurriculares">Actividades extracurriculares:</label>
+                <select multiple id="actividades_extracurriculares">
+                    <option value="futbol">Fútbol</option>
+                    <option value="natación">Natación</option>
+                    <option value="baloncesto">Baloncesto</option>
+                    <option value="volleyball">Volleyball</option>
+                    <option value="rugby">Rugby</option>
+                    <option value="otro">Otro(s)</option>
+                </select>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="color_personalizado">Color personalizado de interfaz del portal académico:</label>
+                <input type="color" id="color_personalizado">
+            </div>
+
+            <br>
+
+            <button type="submit">Registrar estudiantes</button>
+            <p role="status"></p>
+        
+        </form>
+
+<!-- Formulario docente -->
+
+        <h1 class="FormularioDocente">Formulario de registro Docentes.</h1>
+
+        <form method="post">
+
+            <div>
+
+                <label for="nombre_docente">Nombre</label>
+                <input type = "text" id="nombre_docente" pattern="(?=.{2,})[A-Za-zÁÉÍÓÚáéíóúÑñ]+( +[A-Za-zÁÉÍÓÚáéíóúÑñ]+)*" title="Solo letras y espacios, mínimo 2 caracteres" required>
+
+            </div>
+
+            <br>
+
+            <div>
+
+                <label for="edad_docente">Edad</label>
+                <input type="number" id="edad_docente" min="20" max="80" required>
+
+
+            </div>
+
+            <br>
+
+            <div>
+
+                <p>Idiomas hablados:</p>
+                <label for="idioma_ingles">Inglés</label>
+                <input type="checkbox" id="idioma_ingles" name="idiomas" value="ingles">
+
+                <label for="idioma_español">Español</label>
+                <input type="checkbox" id="idioma_español" name="idiomas" value="español">
+                
+                <label for="idioma_frances">Francés</label>
+                <input type="checkbox" id="idioma_frances" name="idiomas" value="frances">
+
+                <label for="idioma_portugues">Portugués</label>
+                <input type="checkbox" id="idioma_portugues" name="idiomas" value="portugues">
+
+            </div>
+
+            <br>
+
+            <div>
+
+                <label for="correo_docente">Correo institucional</label>
+                <input name="correo_docente" type="email" id="correo_docente" pattern="[a-z0-9._\-]+@unal\.edu\.co" title="Debe terminar en @unal.edu.co" required>
+
+
+            </div>
+
+            <br>
+
+            <div>
+
+                <p>Sexo:</p>
+                <label for="sexo_masculino">Masculino</label>
+                <input type="radio" id="sexo_masculino" name="sexo_docente" value="masculino" required>
+                <label for="sexo_femenino">Femenino</label>
+                <input type="radio" id="sexo_femenino" name="sexo_docente" value="femenino">
+                <label for="sexo_otro">Otro</label>
+                <input type="radio" id="sexo_otro" name="sexo_docente" value="otro">
+
+            </div>
+
+            <br>
+
+            <div>
+
+                <label for="Fecha_nacimiento">Fecha nacimiento</label>
+                <input type="date" id="Fecha_nacimiento" required>
+        
+            </div>
+
+            <br>
+
+            <div>
+
+                <label for="Apellidos_docente">Apellidos</label>
+                <input type="text" id="Apellidos_docente" pattern="(?=.{2,})[A-Za-zÁÉÍÓÚáéíóúÑñ]+( +[A-Za-zÁÉÍÓÚáéíóúÑñ]+)*" title="Solo letras y espacios, mínimo 2 caracteres" required>
+        
+            </div>
+
+            <br>
+
+            <div>
+
+                <label for="Hoja_vida_docente">Hoja de vida</label>
+                <input type="file" id="Hoja_vida_docente" required>
+        
+            </div>
+
+            <br>
+
+            <div>
+
+                <label for="Contrasena_docente">Contraseña</label>
+                <input name="Contrasena_docente" type="password" id="Contrasena_docente" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Mínimo 8 caracteres, con una mayúscula, una minúscula y un número" required>
+        
+            </div>
+
+            <br>
+
+            <div>
+                
+                <label for="observaciones_docente">Observaciones:</label>
+                <textarea id="observaciones_docente"
+                        name="observaciones_docente"
+                        rows="4" cols="40"></textarea>
+            </div>
+
+            <br>
+
+            <input type="submit" value="Registrar docente">
+            <p role="status"></p>
+
+        </form>
+
+        <script>
+            for (const formulario of document.forms) {
+                const estado = formulario.querySelector('[role="status"]');
+
+                formulario.addEventListener('submit', function (evento) {
+                    evento.preventDefault();
+                    estado.textContent = 'Datos válidos para la demostración.';
+                });
+
+                formulario.addEventListener('input', function () {
+                    estado.textContent = '';
+                });
+            }
+        </script>
+    </body>
+</html>
