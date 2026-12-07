@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="generic-title">
+  <title id="generic-title">Imagen genérica: no hay fotografía disponible de este festival</title>
+  <rect width="1200" height="800" fill="#1f2433"/>
+  <rect x="0" y="0" width="1200" height="40" fill="#fcd116"/>
+  <rect x="0" y="40" width="1200" height="20" fill="#003893"/>
+  <rect x="0" y="60" width="1200" height="20" fill="#ce1126"/>
+  <g fill="none" stroke="#fcd116" stroke-width="6" opacity="0.55">
+    <path d="M520 300 l40 -60 l40 60 l40 -60 l40 60"/>
+    <circle cx="600" cy="420" r="70"/>
+  </g>
+  <text x="600" y="580" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="bold" text-anchor="middle">IMAGEN GENÉRICA</text>
+  <text x="600" y="640" fill="#c9cede" font-family="Arial, Helvetica, sans-serif" font-size="30" text-anchor="middle">Sin fotografía disponible de este festival</text>
+</svg>
