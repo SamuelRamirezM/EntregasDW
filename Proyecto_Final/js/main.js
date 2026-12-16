@@ -2,7 +2,7 @@
 
 import { PAGE_SIZE } from './config.js';
 import { fetchFestivalPage, searchFestivals, fetchAllFestivals } from './services/api.js';
-import { loadImageCatalog, hasVerifiedPhoto } from './services/images.js';
+import { loadImageCatalog, isFeatured } from './services/images.js';
 import { filterFestivals, getUniqueCities, paginate } from './utils/festivals.js';
 import { renderCards } from './components/card.js';
 import { renderPagination, hidePagination, onPageChange } from './components/pagination.js';
@@ -141,7 +141,7 @@ async function loadOverview() {
         rememberFestivals(festivals);
         updateStats(festivals);
         fillCityFilter(festivals);
-        renderCarousel(festivals.filter((festival) => hasVerifiedPhoto(festival.id)));
+        renderCarousel(festivals.filter((festival) => isFeatured(festival.id)));
     } catch (error) {
         console.warn('No se pudo cargar el resumen de festivales.', error);
         renderCarousel([]);

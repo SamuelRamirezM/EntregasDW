@@ -39,7 +39,7 @@ function renderCredit(image) {
         `Foto: ${image.author} · `,
         license,
         ' · ',
-        createLink('Wikimedia Commons', image.source)
+        createLink(image.sourceName ?? 'Wikimedia Commons', image.source)
     );
 }
 

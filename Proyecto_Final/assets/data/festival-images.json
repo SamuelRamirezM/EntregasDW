@@ -9,6 +9,19 @@
     "source": null
   },
   "festivals": {
+    "1": {
+      "name": "Feria de Manizales",
+      "path": "assets/images/festivals/1-feria-de-manizales.jpg",
+      "isGeneric": false,
+      "width": 768,
+      "height": 1023,
+      "title": "Ferias Manizales Cabalgata",
+      "author": "Chenggyy",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://www.flickr.com/photos/18672545@N06/2207049106",
+      "sourceName": "Flickr"
+    },
     "2": {
       "name": "Carnaval de negros y blancos",
       "path": "assets/images/festivals/2-carnaval-de-negros-y-blancos.jpg",
@@ -19,7 +32,8 @@
       "author": "Jhonsca",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Canto_a_la_Tierra_2024_-_Carnaval_de_Negros_y_Blancos_2024.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Canto_a_la_Tierra_2024_-_Carnaval_de_Negros_y_Blancos_2024.jpg",
+      "featured": true
     },
     "3": {
       "name": "Fiestas del 20 de enero",
@@ -31,7 +45,8 @@
       "author": "Jesse96buelvas",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Corralejas_del_20_de_Enero_en_Sincelejo,_Sucre,_Colombia.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Corralejas_del_20_de_Enero_en_Sincelejo,_Sucre,_Colombia.jpg",
+      "featured": true
     },
     "10": {
       "name": "Carnaval Multicolor de la Frontera",
@@ -43,7 +58,8 @@
       "author": "Arabsalam",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ipiales_Kolumbien_36.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Ipiales_Kolumbien_36.jpg",
+      "featured": true
     },
     "12": {
       "name": "Loa de los Reyes Magos",
@@ -55,7 +71,8 @@
       "author": "Loadebaranoa",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Virgen_Mar%C3%ADa_en_el_Pesebre.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Virgen_Mar%C3%ADa_en_el_Pesebre.jpg",
+      "featured": true
     },
     "18": {
       "name": "Carnaval de Barranquilla",
@@ -67,7 +84,8 @@
       "author": "Michele Mariani",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Carnaval_de_Barranquilla_-_6964117247.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Carnaval_de_Barranquilla_-_6964117247.jpg",
+      "featured": true
     },
     "28": {
       "name": "Festival Iberoamericano de teatro",
@@ -79,7 +97,8 @@
       "author": "Juan Carlos Sáenz Rodríguez",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Festival_iberoamericano_de_teatro.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Festival_iberoamericano_de_teatro.jpg",
+      "featured": true
     },
     "30": {
       "name": "Festival del burro",
@@ -91,7 +110,20 @@
       "author": "Jmorelodiaz",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Martin_elias_en_festival_del_burro.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Martin_elias_en_festival_del_burro.jpg",
+      "featured": true
+    },
+    "33": {
+      "name": "Concurso Mundial de la Mujer Vaquera",
+      "path": "assets/images/festivals/33-concurso-mundial-de-la-mujer-vaquera.jpg",
+      "isGeneric": false,
+      "width": 800,
+      "height": 531,
+      "title": "Encuentro mundial de la mujer vaquera.jpg",
+      "author": "Jujuliiana",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Encuentro_mundial_de_la_mujer_vaquera.jpg"
     },
     "36": {
       "name": "Festival de la leyenda vallenata",
@@ -103,7 +135,21 @@
       "author": "Jdvillalobos",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Festival_vallenato.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Festival_vallenato.jpg",
+      "featured": true
+    },
+    "40": {
+      "name": "Expoartesano",
+      "path": "assets/images/festivals/40-expoartesano.jpg",
+      "isGeneric": false,
+      "width": 800,
+      "height": 600,
+      "title": "100_6537",
+      "author": "CT-AB",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://www.flickr.com/photos/103085745@N07/10079477485",
+      "sourceName": "Flickr"
     },
     "44": {
       "name": "Festival de la Cultura Wayúu",
@@ -115,7 +161,8 @@
       "author": "Ronald2026",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Suwachira_ama,_Carrera_de_caballos.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Suwachira_ama,_Carrera_de_caballos.jpg",
+      "featured": true
     },
     "53": {
       "name": "Festival Folclórico y Reinado Nacional del Bambuco",
@@ -127,7 +174,8 @@
       "author": "Guillermo Vasquez",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:San_Pedro_en_el_Neiva_2011.JPG"
+      "source": "https://commons.wikimedia.org/wiki/File:San_Pedro_en_el_Neiva_2011.JPG",
+      "featured": true
     },
     "54": {
       "name": "Fiesta Nacional del Café",
@@ -139,7 +187,20 @@
       "author": "AreaMetro",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Pique_Yipao.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Pique_Yipao.jpg",
+      "featured": true
+    },
+    "55": {
+      "name": "Torneo Internacional del Joropo",
+      "path": "assets/images/festivals/55-torneo-internacional-del-joropo.jpg",
+      "isGeneric": false,
+      "width": 800,
+      "height": 367,
+      "title": "Joropódromo en 2023 (1).jpg",
+      "author": "Canal Global Televisión",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jorop%C3%B3dromo_en_2023_(1).jpg"
     },
     "57": {
       "name": "Festival Folclórico Colombiano",
@@ -151,7 +212,8 @@
       "author": "Williamdc99",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Baiarina.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Baiarina.jpg",
+      "featured": true
     },
     "58": {
       "name": "Festival Nacional del Porro",
@@ -163,7 +225,8 @@
       "author": "Rural Todoterreno",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Festival_Nacional_del_Porro;_Desfile_Las_Aguadoras._San_Pelayo,_C%C3%B3rdoba,_Colombia,_img_1.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Festival_Nacional_del_Porro;_Desfile_Las_Aguadoras._San_Pelayo,_C%C3%B3rdoba,_Colombia,_img_1.jpg",
+      "featured": true
     },
     "81": {
       "name": "Festival de Música del Pacífico Petronio Álvarez",
@@ -175,7 +238,8 @@
       "author": "Julián Salazar Valencia",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Festival_Petronio_%C3%81lvarez_(Cali).jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Festival_Petronio_%C3%81lvarez_(Cali).jpg",
+      "featured": true
     },
     "82": {
       "name": "Feria de las Flores",
@@ -187,7 +251,32 @@
       "author": "Mariaalejandragallego",
       "license": "CC0",
       "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "https://commons.wikimedia.org/wiki/File:Cuando_pasa_un_silletero,_es_medellin_el_que_pasa.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Cuando_pasa_un_silletero,_es_medellin_el_que_pasa.jpg",
+      "featured": true
+    },
+    "88": {
+      "name": "Festival nacional de musica mangostino de oro",
+      "path": "assets/images/festivals/88-festival-nacional-de-musica-mangostino-de-oro.jpg",
+      "isGeneric": false,
+      "width": 800,
+      "height": 532,
+      "title": "Dueto Rojas y Mosquera.jpg",
+      "author": "Mangostino de Oro",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dueto_Rojas_y_Mosquera.jpg"
+    },
+    "93": {
+      "name": "Festival Internacional de la Cultura",
+      "path": "assets/images/festivals/93-festival-internacional-de-la-cultura.jpg",
+      "isGeneric": false,
+      "width": 720,
+      "height": 540,
+      "title": "Festival 2011 8.jpg",
+      "author": "Ivan Tunja",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Festival_2011_8.jpg"
     },
     "100": {
       "name": "Fiestas de San Pacho",
@@ -199,7 +288,8 @@
       "author": "Leonardo Sanchez Garrido",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Traje_folklorico_Fiestas_San_Pacho_Colombia_2018.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Traje_folklorico_Fiestas_San_Pacho_Colombia_2018.jpg",
+      "featured": true
     },
     "102": {
       "name": "Festival Mundial de Salsa",
@@ -211,7 +301,8 @@
       "author": "Wikioutlaw",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Festival_Mundial_de_Salsa_2015.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Festival_Mundial_de_Salsa_2015.jpg",
+      "featured": true
     },
     "113": {
       "name": "Fiesta de Las Araucarias",
@@ -223,7 +314,21 @@
       "author": "Alealv1013",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Fiesta_de_las_Araucarias_2013.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Fiesta_de_las_Araucarias_2013.jpg",
+      "featured": true
+    },
+    "127": {
+      "name": "Fiestas del 11 de Noviembre",
+      "path": "assets/images/festivals/127-fiestas-del-11-de-noviembre.jpg",
+      "isGeneric": false,
+      "width": 683,
+      "height": 1024,
+      "title": "Fiestas Independencia de Cartagena - Colombia 2010",
+      "author": "GermánGp",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://www.flickr.com/photos/52775248@N06/5260101102",
+      "sourceName": "Flickr"
     },
     "145": {
       "name": "Feria de Cali",
@@ -235,7 +340,20 @@
       "author": "Jyon",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sals%C3%B3dromo,_Feria_de_Cali,_Colombia.JPG"
+      "source": "https://commons.wikimedia.org/wiki/File:Sals%C3%B3dromo,_Feria_de_Cali,_Colombia.JPG",
+      "featured": true
+    },
+    "156": {
+      "name": "Noche de Fuego",
+      "path": "assets/images/festivals/156-noche-de-fuego.jpg",
+      "isGeneric": false,
+      "width": 800,
+      "height": 600,
+      "title": "Noche de fuego.JPG",
+      "author": "Samacar",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Noche_de_fuego.JPG"
     }
   }
 }

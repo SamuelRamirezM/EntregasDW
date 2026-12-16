@@ -12,7 +12,7 @@ Proyecto final de Desarrollo Web 1 (Universidad Nacional de Colombia, 2026-02).
 - **Paginación real del servidor** con anterior, siguiente, números de página, primera y última.
 - Buscador por palabra clave (usa el endpoint de búsqueda de la API).
 - Filtros por mes y por ciudad, combinables con la búsqueda.
-- Carrusel de festivales destacados (los que tienen fotografía local con créditos registrados).
+- Carrusel con 19 festivales destacados (marcados con `"featured": true` en `festival-images.json`).
 - Ventana de detalle con fotografía, créditos, mes, ciudad, departamento y descripción.
 - Estados de carga, error con botón «Reintentar» y «sin resultados».
 - Diseño responsive (escritorio, tableta y móvil) con menú desplegable.
@@ -106,7 +106,7 @@ Cada festival trae `id`, `name`, `description`, `month`, `cityId` y `city`.
 
 | Requisito | Limitación de la API | Adaptación |
 | --- | --- | --- |
-| Imagen en cada tarjeta | La API no incluye fotografías | 19 festivales tienen fotografías locales con créditos registrados de Wikimedia Commons (`assets/data/festival-images.json`). Los demás muestran una imagen genérica rotulada «Imagen genérica». |
+| Imagen en cada tarjeta | La API no incluye fotografías | 27 de los 160 festivales tienen una fotografía real con créditos registrados (`assets/data/festival-images.json`), de Wikimedia Commons o Flickr. Solo se usa una foto cuando su título, descripción, categorías o etiquetas la vinculan con ese festival; los demás muestran una imagen genérica rotulada «Imagen genérica». |
 | Año de publicación | La API solo indica el **mes** de celebración | Se muestra el **año estimado de la próxima celebración**, calculado con el mes y la fecha actual: si el mes ya pasó, es el año siguiente. Se indica como «(estimado)»; no es una fecha oficial. |
 | Textos limpios | Algunos campos traen espacios sobrantes (`"Diciembre "`) | Se limpian con `trim()` antes de mostrar o filtrar. |
 | Departamento | En la lista, `city.department` llega en `null` | Se consulta `/City/{id}` al abrir el detalle. |
@@ -115,7 +115,7 @@ El año estimado no es un año de publicación ni un dato oficial de la siguient
 
 ## Créditos de las imágenes
 
-- **Fotografías de festivales:** Wikimedia Commons. El autor, la licencia (CC0, CC BY o CC BY-SA) y el enlace de cada una están en `assets/data/festival-images.json` y se muestran en la ventana de detalle de cada festival.
+- **Fotografías de festivales:** Wikimedia Commons (24) y Flickr (3). El autor, la licencia (CC0, dominio público, CC BY o CC BY-SA; sin licencias NC ni ND) y el enlace de cada una están en `assets/data/festival-images.json` y se muestran en la ventana de detalle de cada festival. Las fotos se redujeron a 800 px de ancho como máximo.
 - **Imagen genérica** (`generic-festival.svg`): creada para este proyecto.
 - **Imagen de portada:** Feria de las Flores; Mariaalejandragallego, CC0. [Fuente](https://commons.wikimedia.org/wiki/File:Cuando_pasa_un_silletero,_es_medellin_el_que_pasa.jpg). La imagen también figura en el catálogo de créditos.
 - **Imágenes aportadas por el equipo** (`hero.jpeg`, `hero1.jpeg`, `hero2.jpeg`): se conservan en el repositorio, pero la aplicación ya no las usa y no se incluyen en el ZIP de entrega porque su fuente y licencia no están confirmadas.

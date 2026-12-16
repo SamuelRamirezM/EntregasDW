@@ -19,6 +19,7 @@ export function getFestivalImage(festivalId) {
     return catalog.festivals[festivalId] ?? catalog.generic;
 }
 
-export function hasVerifiedPhoto(festivalId) {
-    return Boolean(catalog.festivals[festivalId]);
+// Festivales del carrusel de destacados (marcados con "featured" en el JSON).
+export function isFeatured(festivalId) {
+    return Boolean(catalog.festivals[festivalId]?.featured);
 }
