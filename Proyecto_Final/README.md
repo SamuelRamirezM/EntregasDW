@@ -1,85 +1,119 @@
-# Fiestas de Colombia: catálogo de fiestas y festivales
+# Colombia Fest: catálogo de fiestas y festivales de Colombia
 
-Proyecto final de Desarrollo Web 1. Catálogo de fiestas y festivales tradicionales de Colombia que consume la API pública de API Colombia mediante `fetch()` con `async`/`await`.
+Proyecto final de Desarrollo Web 1 (Universidad Nacional de Colombia, 2026-02).
+
+**Colombia Fest** es una aplicación web para descubrir fiestas, ferias y festivales tradicionales de Colombia. La información se obtiene en tiempo real de la API REST pública [API Colombia](https://api-colombia.com/) con `fetch()`, `async` y `await`. Las tarjetas se construyen dinámicamente con JavaScript Vanilla.
+
+**Integrantes:** Jaime Luis Osorio Gómez y Samuel Ramírez Muñoz.
+
+## Funcionalidades
+
+- Catálogo de 160 festivales en tarjetas generadas con JavaScript (imagen, título, ciudad, mes, año estimado, descripción y botón de detalles).
+- **Paginación real del servidor** con anterior, siguiente, números de página, primera y última.
+- Buscador por palabra clave (usa el endpoint de búsqueda de la API).
+- Filtros por mes y por ciudad, combinables con la búsqueda.
+- Carrusel de festivales destacados (los que tienen fotografía verificada).
+- Ventana de detalle con fotografía, créditos, mes, ciudad, departamento y descripción.
+- Estados de carga, error con botón «Reintentar» y «sin resultados».
+- Diseño responsive (escritorio, tableta y móvil) con menú desplegable.
+
+## Tecnologías
+
+- HTML5 semántico.
+- CSS3 (`css/styles.css`), tipografía Poppins (Google Fonts).
+- JavaScript Vanilla con módulos ES (`import`/`export`).
+- Tailwind CSS v4 (`src/output.css`), configurado por el equipo; hoy aporta el reset base de estilos.
+
+No se usan frameworks (React, Vue, Angular), backend ni base de datos.
 
 ## Estructura del proyecto
 
 ```
 Proyecto_Final/
-├── index.html                       Estructura HTML (sin tarjetas escritas a mano)
-├── css/styles.css                   Pendiente: estilos (CSS o Tailwind)
-├── js/main.js                       Pendiente: lógica en JavaScript Vanilla (módulo ES)
-└── assets/
-    ├── data/festival-images.json    Relación id del festival → fotografía, fuente, autor y licencia
-    └── images/festivals/            Fotografías optimizadas e imagen genérica
+├── index.html                      Estructura de la página y plantillas <template>
+├── css/
+│   └── styles.css                  Identidad visual y diseño responsive
+├── src/
+│   ├── input.css                   Entrada de Tailwind
+│   └── output.css                  CSS compilado por Tailwind (reset base)
+├── js/
+│   ├── main.js                     Punto de entrada: estado, eventos y orquestación
+│   ├── config.js                   URLs de la API, tamaño de página, meses
+│   ├── services/
+│   │   ├── api.js                  Peticiones GET a la API (fetch + async/await + try/catch)
+│   │   └── images.js               Fotografías verificadas por festival
+│   ├── utils/
+│   │   └── festivals.js            Funciones puras: limpiar texto, año estimado, filtros, paginar
+│   ├── components/
+│   │   ├── card.js                 Construye las tarjetas desde #festival-card-template
+│   │   ├── pagination.js           Controles de paginación
+│   │   ├── carousel.js             Carrusel de destacados
+│   │   └── detail.js               Ventana de detalle (<dialog>)
+│   └── ui/
+│       ├── status.js               Estados de carga, error y sin resultados
+│       └── navigation.js           Menú móvil
+├── assets/
+│   ├── data/festival-images.json   Id del festival → fotografía, autor, licencia y fuente
+│   └── images/festivals/           Fotografías optimizadas, imagen genérica e imágenes del hero
+├── package.json                    Dependencias de desarrollo (Tailwind)
+└── README.md
 ```
 
-`index.html` ya enlaza `css/styles.css` y `js/main.js` (`type="module"`), que aún no existen.
+## Cómo ejecutarlo
 
-## Ejecución
+Los módulos de JavaScript necesitan un servidor local; no funcionan abriendo `index.html` con doble clic (`file://`).
 
-Abrir `index.html` con un servidor local (por ejemplo, la extensión Live Server de VS Code). Los módulos ES y la lectura de `festival-images.json` con `fetch()` no funcionan si se abre el archivo con doble clic (`file://`).
+**Opción 1: Live Server (VS Code).** Abrir la carpeta `Proyecto_Final` y pulsar «Go Live».
+
+**Opción 2: Python.** Desde la carpeta `Proyecto_Final`:
+
+```bash
+python -m http.server 5500
+```
+
+Luego abrir <http://localhost:5500>.
+
+Se necesita conexión a internet para consultar la API.
+
+**Tailwind (opcional).** Solo si se agregan clases de Tailwind al HTML hay que recompilar `src/output.css`:
+
+```bash
+npm install
+npm run dev
+```
 
 ## API utilizada
 
 Base: `https://api-colombia.com/api/v1`
 
-| Endpoint | Uso |
+| Endpoint | Uso en la aplicación |
 | --- | --- |
-| `GET /TraditionalFairAndFestival` | Lista completa (160 registros) |
-| `GET /TraditionalFairAndFestival/pagedList?Page=1&PageSize=12` | Paginación del servidor. Devuelve `page`, `pageSize`, `totalRecords`, `pageCount` y `data` |
-| `GET /TraditionalFairAndFestival/search/{keyword}` | Búsqueda por palabra clave |
-| `GET /TraditionalFairAndFestival/{id}` | Detalle de un festival |
-| `GET /City/{id}` | Ciudad con su `department.name` |
+| `GET /TraditionalFairAndFestival/pagedList?Page={n}&PageSize=12` | Catálogo paginado (sin filtros) |
+| `GET /TraditionalFairAndFestival/search/{palabra}` | Buscador |
+| `GET /TraditionalFairAndFestival` | Lista completa: filtros por mes y ciudad, carrusel, lista de ciudades y estadísticas |
+| `GET /City/{id}` | Departamento del festival en la ventana de detalle |
 
-Campos de cada festival: `id`, `name`, `description`, `month`, `cityId`, `city` (`name`, `departmentId`, ...). En la lista, `city.department` llega en `null`. El nombre del departamento se obtiene con `/City/{id}` o `/Department/{id}`.
+Cada festival trae `id`, `name`, `description`, `month`, `cityId` y `city`.
 
-### Limitaciones frente al enunciado
+## Funcionamiento de la paginación
 
-- **Sin imagen.** La API no entrega fotografías. Por eso se agregó `assets/data/festival-images.json` con fotografías libres de Wikimedia Commons. Los festivales sin una fotografía verificada usan `generic-festival.svg`, rotulada como «Imagen genérica».
-- **Sin año de publicación.** La API solo trae el **mes** de celebración (`month`). Las tarjetas muestran el mes y no se inventa un año.
-- `month` puede llegar con espacios al final (`"Diciembre "`) y algunos `name` también: hay que aplicar `trim()` antes de filtrar o comparar.
-- La búsqueda y la paginación del servidor no se pueden combinar con los filtros de mes y ciudad. Para filtrar, conviene descargar la lista completa (160 registros) y paginar en el cliente.
-- Hay registros que parecen duplicados (por ejemplo, ids 85 y 91, «Festival de la Migración Pacífico», en ciudades distintas).
+- **Sin búsqueda ni filtros:** la paginación la hace el **servidor**. Cada clic pide `pagedList?Page={n}&PageSize=12` y la API responde con los 12 festivales de esa página, más `pageCount` (14 páginas) y `totalRecords` (160).
+- **Con búsqueda o filtros:** la API no permite combinar `pagedList` con filtros. Por eso se consultan los resultados (búsqueda o lista completa), se filtran por mes y ciudad, y se dividen en páginas de 12 en el navegador (`paginate()` en `utils/festivals.js`).
+- Los controles muestran siempre la primera y la última página, la actual y sus vecinas; «Anterior» y «Siguiente» se desactivan en los extremos.
 
-## Guía de integración (HTML → CSS / JS)
+## Limitaciones de los datos y adaptaciones
 
-| Selector | Elemento | Uso previsto |
+| Requisito | Limitación de la API | Adaptación |
 | --- | --- | --- |
-| `#nav-toggle`, `#site-nav-list` | Menú | Abrir y cerrar el menú en móvil (`aria-expanded`) |
-| `#stat-total-festivals`, `#stat-total-cities` | Cifras del hero | Rellenar con totales calculados |
-| `#carousel-track` | `<ul>` del carrusel | Insertar copias de `#carousel-slide-template` |
-| `#carousel-prev`, `#carousel-next`, `#carousel-indicators` | Controles | Mover el carrusel; indicadores desde `#carousel-indicator-template` |
-| `#catalog-filters` | `<form role="search">` | Escuchar `submit` y `reset` |
-| `#search-input`, `#month-filter`, `#city-filter` | Campos | `#city-filter` se llena con las ciudades de la API |
-| `#results-summary` | Texto | Ej.: «Mostrando 12 de 160 festivales» |
-| `#loading-state`, `#error-state`, `#empty-state` | Estados | Mostrar u ocultar con el atributo `hidden` |
-| `#error-message`, `#retry-button` | Error | Mensaje y reintento |
-| `#festival-grid` | `<ul>` de tarjetas | Insertar copias de `#festival-card-template` |
-| `#pagination-prev`, `#pagination-next`, `#pagination-list` | Paginación | Números desde `#pagination-item-template` (`data-page`, `aria-current="page"`) |
-| `#festival-detail` | `<dialog>` | `showModal()` / `close()` con `#detail-close` |
-| `#detail-title`, `#detail-image`, `#detail-credit`, `#detail-month`, `#detail-city`, `#detail-department`, `#detail-description` | Detalle | Contenido del festival seleccionado |
+| Imagen en cada tarjeta | La API no incluye fotografías | 19 festivales tienen una fotografía verificada de Wikimedia Commons (`assets/data/festival-images.json`). Los demás muestran una imagen genérica rotulada «Imagen genérica». |
+| Año de publicación | La API solo indica el **mes** de celebración | Se muestra el **año estimado de la próxima celebración**, calculado con el mes y la fecha actual: si el mes ya pasó, es el año siguiente. Se indica como «(estimado)»; no es una fecha oficial. |
+| Textos limpios | Algunos campos traen espacios sobrantes (`"Diciembre "`) | Se limpian con `trim()` antes de mostrar o filtrar. |
+| Departamento | En la lista, `city.department` llega en `null` | Se consulta `/City/{id}` al abrir el detalle. |
 
-Dentro de las plantillas:
+No se inventa información de los festivales: los textos provienen de la API.
 
-- `data-festival-id` en `.festival-card` y `.carousel__slide`: guardar el `id` de la API.
-- `data-action="open-detail"` en los botones: permite delegar el evento `click` en `#festival-grid` y `#carousel-track`.
-- Clases de la tarjeta: `.festival-card__image`, `__title`, `__month`, `__city`.
-- El `alt` de cada imagen debe asignarse desde JavaScript (por ejemplo, `alt` = nombre del festival). Si se usa la imagen genérica, el `alt` debe decirlo.
+## Créditos de las imágenes
 
-Las clases siguen la convención BEM (`bloque__elemento--modificador`) y sirven tanto para CSS propio como para añadir utilidades de Tailwind.
-
-## Fotografías
-
-`assets/data/festival-images.json` tiene esta forma:
-
-```json
-{
-  "generic": { "path": "assets/images/festivals/generic-festival.svg", "isGeneric": true, ... },
-  "festivals": {
-    "18": { "path": "...", "isGeneric": false, "title": "...", "author": "...", "license": "...", "licenseUrl": "...", "source": "..." }
-  }
-}
-```
-
-Si un `id` no aparece en `festivals`, se usa `generic`. Las licencias CC BY y CC BY-SA exigen mostrar autor y licencia (por ejemplo, en `#detail-credit`).
+- **Fotografías de festivales:** Wikimedia Commons. El autor, la licencia (CC0, CC BY o CC BY-SA) y el enlace de cada una están en `assets/data/festival-images.json` y se muestran en la ventana de detalle de cada festival.
+- **Imagen genérica** (`generic-festival.svg`): creada para este proyecto.
+- **Imágenes del hero** (`hero.jpeg`, `hero1.jpeg`, `hero2.jpeg`): aportadas por el equipo. Fuente y licencia por confirmar.

@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html lang="es">
-<!-- Proyecto final: Catálogo de fiestas y festivales de Colombia V_01 -->
+<!-- Proyecto final: Colombia Fest, catálogo de fiestas y festivales de Colombia V_02 -->
 
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <meta name="author" content="Jaime Luis Osorio Gomez & Samuel Ramirez Munoz">
-        <meta name="description" content="Catálogo web de fiestas y festivales tradicionales de Colombia, con información obtenida desde API Colombia.">
+        <meta name="description" content="Colombia Fest: descubre fiestas, ferias y festivales tradicionales de Colombia con datos de API Colombia.">
 
-        <title>Fiestas de Colombia: catálogo de fiestas y festivales tradicionales</title>
+        <title>Colombia Fest: fiestas y festivales de Colombia</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
         <link href="src/output.css" rel="stylesheet">
+        <link href="css/styles.css" rel="stylesheet">
 
         <script type="module" src="js/main.js"></script>
     </head>
@@ -20,59 +25,60 @@
 
         <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
-        <header class="site-header flex justify-between" id="site-header">
-            <a class="site-header__brand space-x-8" href="#inicio" aria-label="Fiestas de Colombia, ir al inicio">
-                <span class="site-header__logo" aria-hidden="true">FC</span>
-                <span class="site-header__name">Fiestas de Colombia</span>
-            </a>
+        <header class="site-header" id="site-header">
+            <div class="site-header__inner container">
+                <a class="site-header__brand" href="#inicio" aria-label="Colombia Fest, ir al inicio">
+                    <span class="site-header__logo" aria-hidden="true">CF</span>
+                    <span class="site-header__name">Colombia <strong>Fest</strong></span>
+                </a>
 
-            <nav class="site-nav flex space-x-8" id="site-nav" aria-label="Navegación principal">
-                <button class="site-nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-list">
-                    Menú
-                </button>
-                <ul class="site-nav__list flex space-x-8" id="site-nav-list">
-                    <li class="site-nav__item"><a class="site-nav__link" href="#inicio">Inicio</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="#destacados">Destacados</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="#catalogo">Catálogo</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="#acerca">Acerca de</a></li>
-                </ul>
-            </nav>
+                <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+                    <button class="site-nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-list">
+                        Menú
+                    </button>
+                    <ul class="site-nav__list" id="site-nav-list">
+                        <li class="site-nav__item"><a class="site-nav__link" href="#inicio">Inicio</a></li>
+                        <li class="site-nav__item"><a class="site-nav__link" href="#destacados">Destacados</a></li>
+                        <li class="site-nav__item"><a class="site-nav__link" href="#catalogo">Catálogo</a></li>
+                        <li class="site-nav__item"><a class="site-nav__link" href="#acerca">Acerca de</a></li>
+                    </ul>
+                </nav>
+            </div>
         </header>
 
-        <main class="site-main space-y-4" id="contenido-principal">
+        <main class="site-main" id="contenido-principal">
 
-            <section class="hero flex justify-between mx-8 p-8 rounded-4xl bg-[url(/assets/images/festivals/hero2.jpeg)] bg-center bg-cover bg-no-repeat bg-amber-50/50" id="inicio" aria-labelledby="hero-title">
-                <div class="hero__content items-center space-y-14 text-white max-w-2xl">
+            <section class="hero container" id="inicio" aria-labelledby="hero-title">
+                <div class="hero__content">
                     <p class="hero__eyebrow">Cultura y tradición colombiana</p>
-                    <div class="space-y-4">
-                        <h1 class="hero__title text-5xl" id="hero-title">Descubre las fiestas y festivales de Colombia</h1>
-                        <p class="hero__text">
-                            Carnavales, ferias y encuentros musicales de todas las regiones del país,
-                            organizados por mes y ciudad para que planees tu próxima celebración.
-                        </p>
-                    </div>
-                    <div class="hero__actions space-x-2">
-                        <a class="button button--primary bg-[#233D4D] p-3 rounded-md" href="#catalogo">Explorar catálogo</a>
-                        <a class="button button--secondary bg-[#619B8A] p-3 rounded-md" href="#destacados">Ver destacados</a>
+                    <h1 class="hero__title" id="hero-title">Descubre las fiestas y festivales de Colombia</h1>
+                    <p class="hero__text">
+                        Carnavales, ferias y encuentros musicales de todas las regiones del país,
+                        organizados por mes y ciudad para que planees tu próxima celebración.
+                    </p>
+                    <div class="hero__actions">
+                        <a class="button button--accent" href="#catalogo">Explorar catálogo</a>
+                        <a class="button button--ghost" href="#destacados">Ver destacados</a>
                     </div>
                 </div>
 
-                <dl class="hero__stats flex flex-1 justify-center items-center flex-col space-y-8 text-white" id="hero-stats">
-                    <div class="hero__stat flex flex-col items-center">
-                        <dd class="hero__stat-value text-4xl" id="stat-total-festivals" data-stat="festivals">180</dd>
+                <dl class="hero__stats" id="hero-stats">
+                    <div class="hero__stat">
                         <dt class="hero__stat-label">Festivales registrados</dt>
+                        <dd class="hero__stat-value" id="stat-total-festivals" data-stat="festivals">--</dd>
                     </div>
-                    <div class="hero__stat flex flex-col items-center">
-                        <dd class="hero__stat-value text-4xl" id="stat-total-cities" data-stat="cities">27</dd>
+                    <div class="hero__stat">
                         <dt class="hero__stat-label">Ciudades</dt>
+                        <dd class="hero__stat-value" id="stat-total-cities" data-stat="cities">--</dd>
                     </div>
                 </dl>
             </section>
 
-            <section class="featured mx-16" id="destacados" aria-labelledby="featured-title">
+            <section class="featured container" id="destacados" aria-labelledby="featured-title">
                 <header class="section-header">
-                    <h2 class="section-header__title text-4xl" id="featured-title">Festivales destacados</h2>
-                    <p class="section-header__text">Una selección de celebraciones emblemáticas del país.</p>
+                    <p class="section-header__eyebrow">Imperdibles</p>
+                    <h2 class="section-header__title" id="featured-title">Festivales destacados</h2>
+                    <p class="section-header__text">Celebraciones emblemáticas con fotografía verificada.</p>
                 </header>
 
                 <div class="carousel" id="featured-carousel" role="region" aria-roledescription="carrusel" aria-label="Festivales destacados">
@@ -82,7 +88,7 @@
                         </ul>
                     </div>
 
-                    <div class="carousel__controls flex justify-center">
+                    <div class="carousel__controls">
                         <button class="carousel__button carousel__button--prev" id="carousel-prev" type="button" aria-controls="carousel-track" aria-label="Festival anterior">
                             <span aria-hidden="true">&larr;</span>
                         </button>
@@ -94,18 +100,21 @@
                 </div>
             </section>
 
-            <section class="catalog mx-16" id="catalogo" aria-labelledby="catalog-title">
+            <section class="catalog container" id="catalogo" aria-labelledby="catalog-title">
                 <header class="section-header">
-                    <h2 class="section-header__title text-4xl" id="catalog-title">Explora fiestas y festivales</h2>
+                    <p class="section-header__eyebrow">Catálogo</p>
+                    <h2 class="section-header__title" id="catalog-title">Explora fiestas y festivales</h2>
                     <p class="section-header__text">Busca por nombre o filtra por mes y ciudad.</p>
                 </header>
 
-                <form class="catalog-filters bg-white flex justify-between items-center border-2 border-amber-900 rounded-md" id="catalog-filters" role="search" aria-label="Buscar y filtrar festivales">
+                <form class="catalog-filters" id="catalog-filters" role="search" aria-label="Buscar y filtrar festivales">
                     <div class="catalog-filters__field catalog-filters__field--search">
-                        <input class="catalog-filters__input w-100 p-2" id="search-input" name="search" type="search" placeholder="Buscar festival (Ej: carnaval, vallenato, flores)" autocomplete="off">
+                        <label class="catalog-filters__label" for="search-input">Buscar</label>
+                        <input class="catalog-filters__input" id="search-input" name="search" type="search"
+                               placeholder="Ej.: carnaval, vallenato, flores" autocomplete="off">
                     </div>
 
-                    <div class="catalog-filters__field border-l border-amber-700 pl-12">
+                    <div class="catalog-filters__field">
                         <label class="catalog-filters__label" for="month-filter">Mes</label>
                         <select class="catalog-filters__select" id="month-filter" name="month">
                             <option value="">Todos los meses</option>
@@ -124,7 +133,7 @@
                         </select>
                     </div>
 
-                    <div class="catalog-filters__field border-l border-amber-700 pl-12">
+                    <div class="catalog-filters__field">
                         <label class="catalog-filters__label" for="city-filter">Ciudad</label>
                         <select class="catalog-filters__select" id="city-filter" name="city">
                             <option value="">Todas las ciudades</option>
@@ -132,9 +141,9 @@
                         </select>
                     </div>
 
-                    <div class="catalog-filters__actions space-x-2 border-l border-amber-700 pl-12">
-                        <button class="button button--primary" id="search-button" type="submit">[Buscar]</button>
-                        <button class="button button--secondary" id="reset-filters-button" type="reset">[Limpiar]</button>
+                    <div class="catalog-filters__actions">
+                        <button class="button button--primary" id="search-button" type="submit">Buscar</button>
+                        <button class="button button--outline" id="reset-filters-button" type="reset">Limpiar</button>
                     </div>
                 </form>
 
@@ -158,29 +167,31 @@
                     </div>
                 </div>
 
-                <div class="card-grid grid grid-cols-4 gap-4" id="festival-grid" aria-label="Resultados del catálogo">
+                <div class="card-grid" id="festival-grid" aria-label="Resultados del catálogo">
                     <!-- Las tarjetas se generan con JavaScript a partir de #festival-card-template -->
                 </div>
 
-                <nav class="pagination flex justify-center" id="pagination" aria-label="Paginación del catálogo">
-                    <button class="pagination__button pagination__button--prev" id="pagination-prev" type="button" aria-label="Página anterior">
+                <nav class="pagination" id="pagination" aria-label="Paginación del catálogo">
+                    <button class="pagination__button" id="pagination-prev" type="button" aria-label="Página anterior">
                         <span aria-hidden="true">&lsaquo;</span>
                     </button>
                     <ol class="pagination__list" id="pagination-list">
                         <!-- Los números de página se generan con JavaScript -->
                     </ol>
-                    <button class="pagination__button pagination__button--next" id="pagination-next" type="button" aria-label="Página siguiente">
+                    <button class="pagination__button" id="pagination-next" type="button" aria-label="Página siguiente">
                         <span aria-hidden="true">&rsaquo;</span>
                     </button>
                 </nav>
             </section>
 
-            <section class="about bg-purple-600" id="acerca" aria-labelledby="about-title">
+            <section class="about container" id="acerca" aria-labelledby="about-title">
                 <h2 class="about__title" id="about-title">Acerca del proyecto</h2>
                 <p class="about__text">
                     La información de las fiestas y festivales proviene de
                     <a href="https://api-colombia.com/" target="_blank" rel="noopener noreferrer">API Colombia</a>.
-                    Las fotografías provienen de Wikimedia Commons y conservan los créditos y licencias de sus autores.
+                    La API no incluye fotografías ni fechas exactas: las imágenes provienen de Wikimedia Commons,
+                    con su autor y licencia, y el año que se muestra es una estimación calculada a partir del mes
+                    de celebración. Los festivales sin fotografía verificada usan una imagen genérica identificada como tal.
                 </p>
             </section>
 
@@ -206,6 +217,10 @@
                         <dd id="detail-month"></dd>
                     </div>
                     <div class="festival-detail__meta-item">
+                        <dt>Próxima edición (estimada)</dt>
+                        <dd id="detail-next"></dd>
+                    </div>
+                    <div class="festival-detail__meta-item">
                         <dt>Ciudad</dt>
                         <dd id="detail-city"></dd>
                     </div>
@@ -216,32 +231,45 @@
                 </dl>
 
                 <p class="festival-detail__description" id="detail-description"></p>
+                <p class="festival-detail__note">
+                    El año es una estimación según el mes de celebración; la API no publica fechas oficiales.
+                </p>
             </article>
         </dialog>
 
-        <footer class="site-footer bg-pink-400" id="site-footer">
-            <p class="site-footer__brand">Fiestas de Colombia</p>
-            <p class="site-footer__text">
-                Proyecto final de Desarrollo Web 1, Universidad Nacional de Colombia.
-                Datos: <a href="https://api-colombia.com/" target="_blank" rel="noopener noreferrer">API Colombia</a>.
-            </p>
-            <p class="site-footer__copy"><small>&copy; 2026 Jaime Luis Osorio Gomez y Samuel Ramirez Munoz.</small></p>
+        <footer class="site-footer" id="site-footer">
+            <div class="site-footer__inner container">
+                <p class="site-footer__brand">Colombia <strong>Fest</strong></p>
+                <p class="site-footer__text">
+                    Proyecto final de Desarrollo Web 1, Universidad Nacional de Colombia.
+                    Datos: <a href="https://api-colombia.com/" target="_blank" rel="noopener noreferrer">API Colombia</a>.
+                    Fotografías: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
+                </p>
+                <p class="site-footer__copy"><small>&copy; 2026 Jaime Luis Osorio Gomez y Samuel Ramirez Munoz.</small></p>
+            </div>
         </footer>
 
         <template id="festival-card-template">
-            <li class="festival-card" data-festival-id="">
-                <article class="festival-card__article">
+            <article class="festival-card" data-festival-id="">
+                <header class="festival-card__header">
+                    <h3 class="festival-card__title"></h3>
+                    <p class="festival-card__location">
+                        <span class="festival-card__city"></span>
+                    </p>
+                </header>
+                <div class="festival-card__media">
                     <img class="festival-card__image" src="assets/images/festivals/generic-festival.svg" alt="" width="400" height="267" loading="lazy">
-                    <div class="festival-card__body">
-                        <h3 class="festival-card__title"></h3>
-                        <p class="festival-card__month"></p>
-                        <p class="festival-card__location">
-                            <span class="festival-card__city"></span>
-                        </p>
-                        <button class="festival-card__button" type="button" data-action="open-detail">Ver detalles</button>
-                    </div>
-                </article>
-            </li>
+                    <span class="festival-card__badge" hidden>Imagen genérica</span>
+                </div>
+                <p class="festival-card__description"></p>
+                <footer class="festival-card__footer">
+                    <p class="festival-card__date">
+                        <span class="festival-card__month"></span>
+                        <span class="festival-card__year" title="Año estimado de la próxima celebración"></span>
+                    </p>
+                    <button class="festival-card__button" type="button" data-action="open-detail">Ver detalles</button>
+                </footer>
+            </article>
         </template>
 
         <template id="carousel-slide-template">
