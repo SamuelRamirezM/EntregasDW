@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <!-- Proyecto final: Catálogo de fiestas y festivales de Colombia V_01 -->
 
     <head>
@@ -11,103 +11,129 @@
 
         <title>Fiestas de Colombia: catálogo de fiestas y festivales tradicionales</title>
 
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Bungee&family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nabla&family=Nova+Square&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tilt+Neon&display=swap" rel="stylesheet">
+
+        <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Bungee&family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nabla&family=Nova+Square&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tilt+Neon&display=swap" rel="stylesheet">
+
         <link href="src/output.css" rel="stylesheet">
 
         <script type="module" src="js/main.js"></script>
     </head>
 
-    <body>
+    <body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900">
 
-        <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+        <a class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-slate-900 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg" href="#contenido-principal">Saltar al contenido principal</a>
 
-        <header class="site-header flex justify-between" id="site-header">
-            <a class="site-header__brand space-x-8" href="#inicio" aria-label="Fiestas de Colombia, ir al inicio">
-                <span class="site-header__logo" aria-hidden="true">FC</span>
-                <span class="site-header__name">Fiestas de Colombia</span>
+        <!-- HEADER: Estilo minimalista como la referencia -->
+        <header class="site-header max-w-7xl mx-auto px-6 md:px-10 py-5 flex items-center justify-between" id="site-header">
+            <a class="site-header__brand flex items-center gap-3 group" href="#inicio" aria-label="Fiestas de Colombia, ir al inicio">
+                <span class="site-header__logo w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-black flex items-center justify-center text-sm tracking-tight shadow-sm group-hover:bg-amber-400 transition" aria-hidden="true"><img src="/assets/images/confetti.png"></span>
+                <span class="site-header__name font-['Plus_Jakarta_Sans',sans-serif] font-bold text-lg text-slate-900 tracking-tight">Fiestas de Colombia</span>
             </a>
 
-            <nav class="site-nav flex space-x-8" id="site-nav" aria-label="Navegación principal">
-                <button class="site-nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-list">
+            <nav class="site-nav flex items-center" id="site-nav" aria-label="Navegación principal">
+                <button class="site-nav__toggle md:hidden px-3 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-100" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-list">
                     Menú
                 </button>
-                <ul class="site-nav__list flex space-x-8" id="site-nav-list">
-                    <li class="site-nav__item"><a class="site-nav__link" href="#inicio">Inicio</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="#destacados">Destacados</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="#catalogo">Catálogo</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="#acerca">Acerca de</a></li>
+                <ul class="site-nav__list hidden md:flex items-center gap-8 text-sm font-medium text-slate-600" id="site-nav-list">
+                    <li class="site-nav__item"><a class="site-nav__link hover:text-amber-600 transition" href="#inicio">Inicio</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link hover:text-amber-600 transition" href="#destacados">Destacados</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link hover:text-amber-600 transition" href="#catalogo">Catálogo</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link hover:text-amber-600 transition" href="#acerca">Acerca de</a></li>
                 </ul>
             </nav>
         </header>
 
-        <main class="site-main space-y-4" id="contenido-principal">
+        <main class="site-main space-y-16 pb-20" id="contenido-principal">
 
-            <section class="hero flex justify-between mx-8 p-8 rounded-4xl bg-[url(/assets/images/festivals/hero2.jpeg)] bg-center bg-cover bg-no-repeat bg-amber-50/50" id="inicio" aria-labelledby="hero-title">
-                <div class="hero__content items-center space-y-14 text-white max-w-2xl">
-                    <p class="hero__eyebrow">Cultura y tradición colombiana</p>
-                    <div class="space-y-4">
-                        <h1 class="hero__title text-5xl" id="hero-title">Descubre las fiestas y festivales de Colombia</h1>
-                        <p class="hero__text">
-                            Carnavales, ferias y encuentros musicales de todas las regiones del país,
-                            organizados por mes y ciudad para que planees tu próxima celebración.
-                        </p>
-                    </div>
-                    <div class="hero__actions space-x-2">
-                        <a class="button button--primary bg-[#233D4D] p-3 rounded-md" href="#catalogo">Explorar catálogo</a>
-                        <a class="button button--secondary bg-[#619B8A] p-3 rounded-md" href="#destacados">Ver destacados</a>
+            <!-- HERO: Contenedor redondeado con gradiente oscuro sobre la imagen para que el texto sea 100% legible -->
+            <section class="hero max-w-7xl mx-auto px-6 md:px-10" id="inicio" aria-labelledby="hero-title">
+                <div class="relative overflow-hidden rounded-3xl bg-slate-900 bg-[url('/assets/images/festivals/hero2.jpeg')] bg-center bg-cover bg-no-repeat shadow-xl">
+                    <div class="bg-linear-to-r from-slate-950/90 via-slate-900/75 to-slate-900/40 p-8 md:p-14 lg:p-16 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-10">
+                        
+                        <div class="hero__content space-y-6 text-white max-w-2xl">
+                            <p class="hero__eyebrow inline-block px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold uppercase tracking-wider">
+                                Cultura y tradición colombiana
+                            </p>
+                            <div class="space-y-4">
+                                <h1 class="hero__title font-['Plus_Jakarta_Sans',sans-serif] text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight" id="hero-title">
+                                    Descubre las fiestas y festivales de Colombia
+                                </h1>
+                                <p class="hero__text text-slate-200 text-base md:text-lg leading-relaxed max-w-xl">
+                                    Carnavales, ferias y encuentros musicales de todas las regiones del país,
+                                    organizados por mes y ciudad para que planees tu próxima celebración.
+                                </p>
+                            </div>
+                            <div class="hero__actions flex flex-wrap items-center gap-3 pt-2">
+                                <a class="button button--primary bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-6 py-3 rounded-xl transition shadow-md" href="#catalogo">Explorar catálogo</a>
+                                <a class="button button--secondary bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border border-white/20 font-medium px-6 py-3 rounded-xl transition" href="#destacados">Ver destacados</a>
+                            </div>
+                        </div>
+
+                        <!-- Estadísticas en tarjetas translúcidas -->
+                        <dl class="hero__stats flex flex-row lg:flex-col gap-4 w-full lg:w-auto" id="hero-stats">
+                            <div class="hero__stat flex-1 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-6 py-4 text-center text-white">
+                                <dd class="hero__stat-value text-3xl md:text-4xl font-['Plus_Jakarta_Sans',sans-serif] font-bold text-amber-400" id="stat-total-festivals" data-stat="festivals">180</dd>
+                                <dt class="hero__stat-label text-xs md:text-sm text-slate-200 mt-1">Festivales registrados</dt>
+                            </div>
+                            <div class="hero__stat flex-1 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-6 py-4 text-center text-white">
+                                <dd class="hero__stat-value text-3xl md:text-4xl font-['Plus_Jakarta_Sans',sans-serif] font-bold text-amber-400" id="stat-total-cities" data-stat="cities">27</dd>
+                                <dt class="hero__stat-label text-xs md:text-sm text-slate-200 mt-1">Ciudades</dt>
+                            </div>
+                        </dl>
+
                     </div>
                 </div>
-
-                <dl class="hero__stats flex flex-1 justify-center items-center flex-col space-y-8 text-white" id="hero-stats">
-                    <div class="hero__stat flex flex-col items-center">
-                        <dd class="hero__stat-value text-4xl" id="stat-total-festivals" data-stat="festivals">180</dd>
-                        <dt class="hero__stat-label">Festivales registrados</dt>
-                    </div>
-                    <div class="hero__stat flex flex-col items-center">
-                        <dd class="hero__stat-value text-4xl" id="stat-total-cities" data-stat="cities">27</dd>
-                        <dt class="hero__stat-label">Ciudades</dt>
-                    </div>
-                </dl>
             </section>
 
-            <section class="featured mx-16" id="destacados" aria-labelledby="featured-title">
-                <header class="section-header">
-                    <h2 class="section-header__title text-4xl" id="featured-title">Festivales destacados</h2>
-                    <p class="section-header__text">Una selección de celebraciones emblemáticas del país.</p>
+            <!-- DESTACADOS / CARRUSEL -->
+            <section class="featured font-['Plus_Jakarta_Sans',sans-serif] max-w-7xl mx-auto px-6 md:px-10 space-y-6" id="destacados" aria-labelledby="featured-title">
+                <header class="section-header flex flex-col md:flex-row md:items-end justify-between gap-2">
+                    <div>
+                        <h2 class="section-header__title text-2xl md:text-3xl font-bold text-slate-900 tracking-tight" id="featured-title">Festivales destacados</h2>
+                        <p class="section-header__text text-slate-500 text-sm md:text-base mt-1">Una selección de celebraciones emblemáticas del país.</p>
+                    </div>
                 </header>
 
-                <div class="carousel" id="featured-carousel" role="region" aria-roledescription="carrusel" aria-label="Festivales destacados">
-                    <div class="carousel__viewport">
-                        <ul class="carousel__track" id="carousel-track" aria-live="polite">
+                <div class="carousel relative" id="featured-carousel" role="region" aria-roledescription="carrusel" aria-label="Festivales destacados">
+                    <div class="carousel__viewport overflow-hidden rounded-3xl shadow-lg bg-slate-900">
+                        <ul class="carousel__track flex transition-transform duration-500 ease-out" id="carousel-track" aria-live="polite">
                             <!-- Las diapositivas se generan con JavaScript a partir de #carousel-slide-template -->
                         </ul>
                     </div>
 
-                    <div class="carousel__controls flex justify-center">
-                        <button class="carousel__button carousel__button--prev" id="carousel-prev" type="button" aria-controls="carousel-track" aria-label="Festival anterior">
-                            <span aria-hidden="true">&larr;</span>
+                    <div class="carousel__controls flex items-center justify-center gap-4 mt-5">
+                        <button class="carousel__button carousel__button--prev w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-amber-500 hover:text-slate-950 hover:border-amber-500 cursor-pointer flex items-center justify-center shadow-sm transition" id="carousel-prev" type="button" aria-controls="carousel-track" aria-label="Festival anterior">
+                            <span aria-hidden="true">&lsaquo;</span>
                         </button>
-                        <div class="carousel__indicators" id="carousel-indicators" role="group" aria-label="Seleccionar diapositiva"></div>
-                        <button class="carousel__button carousel__button--next" id="carousel-next" type="button" aria-controls="carousel-track" aria-label="Festival siguiente">
-                            <span aria-hidden="true">&rarr;</span>
+                        <div class="carousel__indicators flex items-center gap-2" id="carousel-indicators" role="group" aria-label="Seleccionar diapositiva"></div>
+                        <button class="carousel__button carousel__button--next w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-amber-500 hover:text-slate-950 hover:border-amber-500 cursor-pointer flex items-center justify-center shadow-sm transition" id="carousel-next" type="button" aria-controls="carousel-track" aria-label="Festival siguiente">
+                            <span aria-hidden="true">&rsaquo;</span>
                         </button>
                     </div>
                 </div>
             </section>
 
-            <section class="catalog mx-16" id="catalogo" aria-labelledby="catalog-title">
+            <!-- CATÁLOGO Y BARRA DE FILTROS -->
+            <section class="catalog font-['Plus_Jakarta_Sans',sans-serif] max-w-7xl mx-auto px-6 md:px-10 space-y-8" id="catalogo" aria-labelledby="catalog-title">
                 <header class="section-header">
-                    <h2 class="section-header__title text-4xl" id="catalog-title">Explora fiestas y festivales</h2>
-                    <p class="section-header__text">Busca por nombre o filtra por mes y ciudad.</p>
+                    <h2 class="section-header__title text-2xl md:text-3xl font-bold text-slate-900 tracking-tight" id="catalog-title">Explora fiestas y festivales</h2>
+                    <p class="section-header__text text-slate-500 text-sm md:text-base mt-1">Busca por nombre o filtra por mes y ciudad.</p>
                 </header>
 
-                <form class="catalog-filters bg-white flex justify-between items-center border-2 border-amber-900 rounded-md" id="catalog-filters" role="search" aria-label="Buscar y filtrar festivales">
-                    <div class="catalog-filters__field catalog-filters__field--search">
-                        <input class="catalog-filters__input w-100 p-2" id="search-input" name="search" type="search" placeholder="Buscar festival (Ej: carnaval, vallenato, flores)" autocomplete="off">
+                <!-- Barra de búsqueda inspirada en la píldora blanca dividida de la referencia -->
+                <form class="catalog-filters bg-white p-3 md:p-2 md:pl-5 rounded-2xl shadow-md border border-slate-200/80 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 lg:gap-0" id="catalog-filters" role="search" aria-label="Buscar y filtrar festivales">
+                    
+                    <div class="catalog-filters__field catalog-filters__field--search flex-1">
+                        <input class="catalog-filters__input w-full py-2.5 px-2 text-sm text-slate-800 placeholder:text-slate-400 bg-transparent focus:outline-none" id="search-input" name="search" type="search" placeholder="Buscar festival (Ej: carnaval, vallenato, flores)" autocomplete="off">
                     </div>
 
-                    <div class="catalog-filters__field border-l border-amber-700 pl-12">
-                        <label class="catalog-filters__label" for="month-filter">Mes</label>
-                        <select class="catalog-filters__select" id="month-filter" name="month">
+                    <div class="catalog-filters__field flex flex-col lg:border-l border-slate-200 px-2 lg:px-5 py-1">
+                        <label class="catalog-filters__label text-[11px] font-bold uppercase tracking-wider text-slate-400" for="month-filter">Mes</label>
+                        <select class="catalog-filters__select text-sm font-medium text-slate-700 bg-transparent focus:outline-none cursor-pointer" id="month-filter" name="month">
                             <option value="">Todos los meses</option>
                             <option value="Enero">Enero</option>
                             <option value="Febrero">Febrero</option>
@@ -124,147 +150,173 @@
                         </select>
                     </div>
 
-                    <div class="catalog-filters__field border-l border-amber-700 pl-12">
-                        <label class="catalog-filters__label" for="city-filter">Ciudad</label>
-                        <select class="catalog-filters__select" id="city-filter" name="city">
+                    <div class="catalog-filters__field flex flex-col lg:border-l border-slate-200 px-2 lg:px-5 py-1">
+                        <label class="catalog-filters__label text-[11px] font-bold uppercase tracking-wider text-slate-400" for="city-filter">Ciudad</label>
+                        <select class="catalog-filters__select text-sm font-medium text-slate-700 bg-transparent focus:outline-none cursor-pointer" id="city-filter" name="city">
                             <option value="">Todas las ciudades</option>
                             <!-- Las ciudades se generan con JavaScript a partir de los datos de la API -->
                         </select>
                     </div>
 
-                    <div class="catalog-filters__actions space-x-2 border-l border-amber-700 pl-12">
-                        <button class="button button--primary" id="search-button" type="submit">[Buscar]</button>
-                        <button class="button button--secondary" id="reset-filters-button" type="reset">[Limpiar]</button>
+                    <div class="catalog-filters__actions flex items-center gap-2 lg:pl-4 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                        <button class="button button--primary flex-1 lg:flex-initial bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm px-5 py-3 rounded-xl transition cursor-pointer" id="search-button" type="submit">Buscar</button>
+                        <button class="button button--secondary bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium text-sm px-4 py-3 rounded-xl transition cursor-pointer" id="reset-filters-button" type="reset">Limpiar</button>
                     </div>
                 </form>
 
-                <p class="catalog__summary" id="results-summary" aria-live="polite"></p>
+                <p class="catalog__summary text-sm text-slate-500 font-medium" id="results-summary" aria-live="polite"></p>
 
+                <!-- ESTADOS DE CARGA / ERROR / VACÍO -->
                 <div class="catalog__status" id="catalog-status" aria-live="polite">
-                    <div class="status status--loading" id="loading-state" role="status" hidden>
-                        <span class="status__spinner" aria-hidden="true"></span>
-                        <p class="status__text">Cargando festivales...</p>
+                    <div class="status status--loading flex flex-col items-center justify-center py-16 text-center space-y-3" id="loading-state" role="status" hidden>
+                        <span class="status__spinner w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>
+                        <p class="status__text text-slate-600 font-medium">Cargando festivales...</p>
                     </div>
 
-                    <div class="status status--error" id="error-state" role="alert" hidden>
-                        <p class="status__title">No fue posible cargar los festivales.</p>
-                        <p class="status__text" id="error-message">Revisa tu conexión e inténtalo de nuevo.</p>
-                        <button class="button button--primary" id="retry-button" type="button">Reintentar</button>
+                    <div class="status status--error bg-red-50 border border-red-200 rounded-2xl p-8 text-center space-y-3 max-w-lg mx-auto" id="error-state" role="alert" hidden>
+                        <p class="status__title font-bold text-red-800 text-lg">No fue posible cargar los festivales.</p>
+                        <p class="status__text text-red-600 text-sm" id="error-message">Revisa tu conexión e inténtalo de nuevo.</p>
+                        <button class="button button--primary bg-red-600 hover:bg-red-700 text-white font-medium text-sm px-5 py-2.5 rounded-xl transition" id="retry-button" type="button">Reintentar</button>
                     </div>
 
-                    <div class="status status--empty" id="empty-state" hidden>
-                        <p class="status__title">No se encontraron festivales.</p>
-                        <p class="status__text">Prueba con otra palabra o cambia los filtros de mes y ciudad.</p>
+                    <div class="status status--empty bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-2 max-w-lg mx-auto" id="empty-state" hidden>
+                        <p class="status__title font-bold text-slate-800 text-lg">No se encontraron festivales.</p>
+                        <p class="status__text text-slate-500 text-sm">Prueba con otra palabra o cambia los filtros de mes y ciudad.</p>
                     </div>
                 </div>
 
-                <div class="card-grid grid grid-cols-4 gap-4" id="festival-grid" aria-label="Resultados del catálogo">
+                <!-- GRILLA DE TARJETAS -->
+                <div class="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 list-none" id="festival-grid" aria-label="Resultados del catálogo">
                     <!-- Las tarjetas se generan con JavaScript a partir de #festival-card-template -->
                 </div>
 
-                <nav class="pagination flex justify-center" id="pagination" aria-label="Paginación del catálogo">
-                    <button class="pagination__button pagination__button--prev" id="pagination-prev" type="button" aria-label="Página anterior">
+                <!-- PAGINACIÓN -->
+                <nav class="pagination flex items-center justify-center gap-2 pt-6" id="pagination" aria-label="Paginación del catálogo">
+                    <button class="pagination__button pagination__button--prev w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer flex items-center justify-center transition disabled:opacity-40" id="pagination-prev" type="button" aria-label="Página anterior">
                         <span aria-hidden="true">&lsaquo;</span>
                     </button>
-                    <ol class="pagination__list" id="pagination-list">
+                    <ol class="pagination__list flex items-center gap-1.5" id="pagination-list">
                         <!-- Los números de página se generan con JavaScript -->
                     </ol>
-                    <button class="pagination__button pagination__button--next" id="pagination-next" type="button" aria-label="Página siguiente">
+                    <button class="pagination__button pagination__button--next w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer flex items-center justify-center transition disabled:opacity-40" id="pagination-next" type="button" aria-label="Página siguiente">
                         <span aria-hidden="true">&rsaquo;</span>
                     </button>
                 </nav>
             </section>
 
-            <section class="about bg-purple-600" id="acerca" aria-labelledby="about-title">
-                <h2 class="about__title" id="about-title">Acerca del proyecto</h2>
-                <p class="about__text">
-                    La información de las fiestas y festivales proviene de
-                    <a href="https://api-colombia.com/" target="_blank" rel="noopener noreferrer">API Colombia</a>.
-                    Las fotografías provienen de Wikimedia Commons y conservan los créditos y licencias de sus autores.
-                </p>
+            <!-- ACERCA DE -->
+            <section class="about font-['Plus_Jakarta_Sans',sans-serif] max-w-7xl mx-auto px-6 md:px-10" id="acerca" aria-labelledby="about-title">
+                <div class="bg-slate-900 text-slate-300 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-md">
+                    <div class="space-y-2 max-w-2xl">
+                        <h2 class="about__title text-xl md:text-2xl font-bold text-white" id="about-title">Acerca del proyecto</h2>
+                        <p class="about__text text-sm md:text-base leading-relaxed">
+                            La información de las fiestas y festivales proviene de
+                            <a class="text-amber-400 underline hover:text-amber-300 font-medium" href="https://api-colombia.com/" target="_blank" rel="noopener noreferrer">API Colombia</a>.
+                            Las fotografías provienen de Wikimedia Commons y conservan los créditos y licencias de sus autores.
+                        </p>
+                    </div>
+                </div>
             </section>
 
         </main>
 
-        <dialog class="festival-detail" id="festival-detail" aria-labelledby="detail-title">
-            <article class="festival-detail__content">
-                <header class="festival-detail__header">
-                    <h2 class="festival-detail__title" id="detail-title"></h2>
-                    <button class="festival-detail__close" id="detail-close" type="button" aria-label="Cerrar detalles">
+        <!-- MODAL DE DETALLES: Inspirado en la vista de detalle de la segunda imagen -->
+        <dialog class="festival-detail font-['Plus_Jakarta_Sans',sans-serif] backdrop:bg-slate-950/60 backdrop:backdrop-blur-xs bg-white text-slate-800 rounded-3xl max-w-3xl w-[92%] p-0 shadow-2xl border border-slate-100 m-auto overflow-hidden" id="festival-detail" aria-labelledby="detail-title">
+            <article class="festival-detail__content relative">
+                
+                <header class="festival-detail__header flex items-start justify-between gap-4 p-6 md:px-8 md:pt-8 md:pb-4">
+                    <h2 class="festival-detail__title text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight" id="detail-title"></h2>
+                    <button class="festival-detail__close w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xl font-bold shrink-0 transition cursor-pointer" id="detail-close" type="button" aria-label="Cerrar detalles">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </header>
 
-                <figure class="festival-detail__figure">
-                    <img class="festival-detail__image" id="detail-image" src="assets/images/festivals/generic-festival.svg" alt="" width="800" height="533">
-                    <figcaption class="festival-detail__credit" id="detail-credit"></figcaption>
-                </figure>
+                <div class="px-6 md:px-8 pb-8 space-y-6 max-h-[80vh] overflow-y-auto">
+                    <figure class="festival-detail__figure space-y-2">
+                        <img class="festival-detail__image w-full h-64 md:h-80 object-cover rounded-2xl bg-slate-100" id="detail-image" src="assets/images/festivals/generic-festival.svg" alt="" width="800" height="533">
+                        <figcaption class="festival-detail__credit text-xs text-slate-400 italic" id="detail-credit"></figcaption>
+                    </figure>
 
-                <dl class="festival-detail__meta">
-                    <div class="festival-detail__meta-item">
-                        <dt>Mes</dt>
-                        <dd id="detail-month"></dd>
-                    </div>
-                    <div class="festival-detail__meta-item">
-                        <dt>Ciudad</dt>
-                        <dd id="detail-city"></dd>
-                    </div>
-                    <div class="festival-detail__meta-item">
-                        <dt>Departamento</dt>
-                        <dd id="detail-department"></dd>
-                    </div>
-                </dl>
+                    <!-- Metadatos en tarjetas estilo ficha técnica (Mes, Ciudad, Departamento) -->
+                    <dl class="festival-detail__meta grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                        <div class="festival-detail__meta-item">
+                            <dt class="text-xs font-bold uppercase tracking-wider text-slate-400">Mes</dt>
+                            <dd class="text-sm font-semibold text-slate-900 mt-0.5" id="detail-month"></dd>
+                        </div>
+                        <div class="festival-detail__meta-item sm:border-l sm:border-slate-200 sm:pl-4">
+                            <dt class="text-xs font-bold uppercase tracking-wider text-slate-400">Ciudad</dt>
+                            <dd class="text-sm font-semibold text-slate-900 mt-0.5" id="detail-city"></dd>
+                        </div>
+                        <div class="festival-detail__meta-item sm:border-l sm:border-slate-200 sm:pl-4">
+                            <dt class="text-xs font-bold uppercase tracking-wider text-slate-400">Departamento</dt>
+                            <dd class="text-sm font-semibold text-slate-900 mt-0.5" id="detail-department"></dd>
+                        </div>
+                    </dl>
 
-                <p class="festival-detail__description" id="detail-description"></p>
+                    <p class="festival-detail__description text-slate-600 text-sm md:text-base leading-relaxed" id="detail-description"></p>
+                </div>
             </article>
         </dialog>
 
-        <footer class="site-footer bg-pink-400" id="site-footer">
-            <p class="site-footer__brand">Fiestas de Colombia</p>
-            <p class="site-footer__text">
-                Proyecto final de Desarrollo Web 1, Universidad Nacional de Colombia.
-                Datos: <a href="https://api-colombia.com/" target="_blank" rel="noopener noreferrer">API Colombia</a>.
-            </p>
-            <p class="site-footer__copy"><small>&copy; 2026 Jaime Luis Osorio Gomez y Samuel Ramirez Munoz.</small></p>
+        <!-- FOOTER -->
+        <footer class="site-footer border-t border-slate-200 bg-white text-slate-500 text-sm" id="site-footer">
+            <div class="max-w-7xl mx-auto px-6 md:px-10 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+                <div>
+                    <p class="site-footer__brand font-bold text-slate-900">Fiestas de Colombia</p>
+                    <p class="site-footer__text text-xs mt-1">
+                        Proyecto final de Desarrollo Web 1, Universidad Nacional de Colombia.
+                        Datos: <a class="underline hover:text-amber-600" href="https://api-colombia.com/" target="_blank" rel="noopener noreferrer">API Colombia</a>.
+                    </p>
+                </div>
+                <p class="site-footer__copy text-xs text-slate-400"><small>&copy; 2026 Jaime Luis Osorio Gomez y Samuel Ramirez Munoz.</small></p>
+            </div>
         </footer>
 
+        <!-- TEMPLATE TARJETA: Estilo de la primera imagen con etiquetas flotantes sobre la foto[cite: 1] -->
         <template id="festival-card-template">
-            <li class="festival-card" data-festival-id="">
-                <article class="festival-card__article">
-                    <img class="festival-card__image" src="assets/images/festivals/generic-festival.svg" alt="" width="400" height="267" loading="lazy">
-                    <div class="festival-card__body">
-                        <h3 class="festival-card__title"></h3>
-                        <p class="festival-card__month"></p>
-                        <p class="festival-card__location">
-                            <span class="festival-card__city"></span>
-                        </p>
-                        <button class="festival-card__button" type="button" data-action="open-detail">Ver detalles</button>
+            <li class="festival-card list-none" data-festival-id="">
+                <article class="festival-card__article group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+                    <div class="relative overflow-hidden aspect-[4/3] bg-slate-100">
+                        <img class="festival-card__image w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/festivals/generic-festival.svg" alt="" width="400" height="267" loading="lazy">
+                        <p class="festival-card__month absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-slate-900 text-xs font-bold px-3 py-1 rounded-full shadow-xs"></p>
+                    </div>
+                    <div class="festival-card__body p-5 flex flex-col flex-1 justify-between space-y-4">
+                        <div class="space-y-1.5">
+                            <h3 class="festival-card__title font-['Plus_Jakarta_Sans',sans-serif] font-bold text-lg text-slate-900 leading-snug line-clamp-2 group-hover:text-amber-600 transition-colors"></h3>
+                            <p class="festival-card__location text-sm text-slate-500 flex items-center gap-1">
+                                <span class="festival-card__city"></span>
+                            </p>
+                        </div>
+                        <button class="festival-card__button w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-amber-500 text-slate-800 hover:text-slate-950 font-semibold text-sm transition cursor-pointer" type="button" data-action="open-detail">Ver detalles</button>
                     </div>
                 </article>
             </li>
         </template>
 
+        <!-- TEMPLATE CARRUSEL -->
         <template id="carousel-slide-template">
-            <li class="carousel__slide" data-festival-id="" aria-roledescription="diapositiva">
-                <figure class="carousel__figure">
-                    <img class="carousel__image" src="assets/images/festivals/generic-festival.svg" alt="" width="1200" height="800">
-                    <figcaption class="carousel__caption">
-                        <h3 class="carousel__title"></h3>
-                        <p class="carousel__meta"></p>
-                        <button class="carousel__detail-button" type="button" data-action="open-detail">Ver detalles</button>
+            <li class="carousel__slide min-w-full list-none" data-festival-id="" aria-roledescription="diapositiva">
+                <figure class="carousel__figure relative h-80 md:h-105 w-full">
+                    <img class="carousel__image w-full h-full object-cover" src="assets/images/festivals/generic-festival.svg" alt="" width="1200" height="800">
+                    <figcaption class="carousel__caption absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/40 to-transparent p-6 md:p-10 flex flex-col justify-end items-start text-white space-y-2">
+                        <p class="carousel__meta text-xs font-bold uppercase tracking-wider text-amber-400"></p>
+                        <h3 class="carousel__title font-['Plus_Jakarta_Sans',sans-serif] text-2xl md:text-4xl font-extrabold max-w-2xl"></h3>
+                        <button class="carousel__detail-button mt-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer" type="button" data-action="open-detail">Ver detalles</button>
                     </figcaption>
                 </figure>
             </li>
         </template>
 
+        <!-- TEMPLATE PAGINACIÓN -->
         <template id="pagination-item-template">
-            <li class="pagination__item">
-                <button class="pagination__page" type="button" data-page=""></button>
+            <li class="pagination__item list-none">
+                <button class="pagination__page w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-amber-500 hover:text-slate-950 hover:border-amber-500 text-sm font-semibold text-slate-700 transition cursor-pointer" type="button" data-page=""></button>
             </li>
         </template>
 
+        <!-- TEMPLATE INDICADOR DE CARRUSEL -->
         <template id="carousel-indicator-template">
-            <button class="carousel__indicator" type="button" data-slide="" aria-label=""></button>
+            <button class="carousel__indicator w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-amber-500 transition cursor-pointer" type="button" data-slide="" aria-label=""></button>
         </template>
 
     </body>
