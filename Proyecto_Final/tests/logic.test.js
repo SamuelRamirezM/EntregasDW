@@ -34,9 +34,10 @@ test('GET requests contain server pagination and encoded search', async () => {
         assert.deepEqual(calls,[['https://api-colombia.com/api/v1/TraditionalFairAndFestival/pagedList?Page=14&PageSize=12','GET'],['https://api-colombia.com/api/v1/TraditionalFairAndFestival/search/a%C3%B1o%20nuevo','GET']]);
     } finally { globalThis.fetch=savedFetch; }
 });
-test('image catalog has 19 credited local photographs and valid paths', () => {
+test('image catalog has credited local photographs, 19 featured, and valid paths', () => {
     const catalog=JSON.parse(readFileSync(new URL('../assets/data/festival-images.json',import.meta.url),'utf8'));
-    assert.equal(Object.keys(catalog.festivals).length,19);
+    assert.ok(Object.keys(catalog.festivals).length>=19);
+    assert.equal(Object.values(catalog.festivals).filter(image=>image.featured).length,19);
     for (const image of [catalog.generic,...Object.values(catalog.festivals)]) {
         assert.ok(existsSync(new URL('../'+image.path,import.meta.url)));
         if (!image.isGeneric) assert.ok(image.author && image.source && image.license);
