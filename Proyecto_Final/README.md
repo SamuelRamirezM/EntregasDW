@@ -8,11 +8,11 @@ Proyecto final de Desarrollo Web 1 (Universidad Nacional de Colombia, 2026-02).
 
 ## Funcionalidades
 
-- Catálogo de 160 festivales en tarjetas generadas con JavaScript (imagen, título, ciudad, mes, año estimado, descripción y botón de detalles).
+- Catálogo de festivales (160 registros observados al 16/12/2026; el total puede cambiar) en tarjetas generadas con JavaScript (imagen, título, ciudad, mes, año estimado, descripción y botón de detalles).
 - **Paginación real del servidor** con anterior, siguiente, números de página, primera y última.
 - Buscador por palabra clave (usa el endpoint de búsqueda de la API).
 - Filtros por mes y por ciudad, combinables con la búsqueda.
-- Carrusel de festivales destacados (los que tienen fotografía verificada).
+- Carrusel de festivales destacados (los que tienen fotografía local con créditos registrados).
 - Ventana de detalle con fotografía, créditos, mes, ciudad, departamento y descripción.
 - Estados de carga, error con botón «Reintentar» y «sin resultados».
 - Diseño responsive (escritorio, tableta y móvil) con menú desplegable.
@@ -54,7 +54,8 @@ Proyecto_Final/
 │       └── navigation.js           Menú móvil
 ├── assets/
 │   ├── data/festival-images.json   Id del festival → fotografía, autor, licencia y fuente
-│   └── images/festivals/           Fotografías optimizadas, imagen genérica e imágenes del hero
+│   └── images/festivals/           Fotografías optimizadas e imagen genérica
+├── tests/logic.test.js              Pruebas automatizadas de lógica y peticiones
 ├── package.json                    Dependencias de desarrollo (Tailwind)
 └── README.md
 ```
@@ -73,7 +74,7 @@ python -m http.server 5500
 
 Luego abrir <http://localhost:5500>.
 
-Se necesita conexión a internet para consultar la API.
+Se necesita conexión a internet para consultar la API. El CSS compilado se incluye en el proyecto, por lo que no es necesario instalar Node.js ni dependencias para ejecutarlo. Si el puerto 5500 está ocupado, elige otro puerto (por ejemplo, 5501).
 
 **Tailwind (opcional).** Solo si se agregan clases de Tailwind al HTML hay que recompilar `src/output.css`:
 
@@ -97,7 +98,7 @@ Cada festival trae `id`, `name`, `description`, `month`, `cityId` y `city`.
 
 ## Funcionamiento de la paginación
 
-- **Sin búsqueda ni filtros:** la paginación la hace el **servidor**. Cada clic pide `pagedList?Page={n}&PageSize=12` y la API responde con los 12 festivales de esa página, más `pageCount` (14 páginas) y `totalRecords` (160).
+- **Sin búsqueda ni filtros:** la paginación la hace el **servidor**. Cada clic pide `pagedList?Page={n}&PageSize=12` y la API responde con los 12 festivales de esa página, más `pageCount` y `totalRecords` (14 páginas y 160 registros observados el 16/12/2026).
 - **Con búsqueda o filtros:** la API no permite combinar `pagedList` con filtros. Por eso se consultan los resultados (búsqueda o lista completa), se filtran por mes y ciudad, y se dividen en páginas de 12 en el navegador (`paginate()` en `utils/festivals.js`).
 - Los controles muestran siempre la primera y la última página, la actual y sus vecinas; «Anterior» y «Siguiente» se desactivan en los extremos.
 
@@ -105,15 +106,20 @@ Cada festival trae `id`, `name`, `description`, `month`, `cityId` y `city`.
 
 | Requisito | Limitación de la API | Adaptación |
 | --- | --- | --- |
-| Imagen en cada tarjeta | La API no incluye fotografías | 19 festivales tienen una fotografía verificada de Wikimedia Commons (`assets/data/festival-images.json`). Los demás muestran una imagen genérica rotulada «Imagen genérica». |
+| Imagen en cada tarjeta | La API no incluye fotografías | 19 festivales tienen fotografías locales con créditos registrados de Wikimedia Commons (`assets/data/festival-images.json`). Los demás muestran una imagen genérica rotulada «Imagen genérica». |
 | Año de publicación | La API solo indica el **mes** de celebración | Se muestra el **año estimado de la próxima celebración**, calculado con el mes y la fecha actual: si el mes ya pasó, es el año siguiente. Se indica como «(estimado)»; no es una fecha oficial. |
 | Textos limpios | Algunos campos traen espacios sobrantes (`"Diciembre "`) | Se limpian con `trim()` antes de mostrar o filtrar. |
 | Departamento | En la lista, `city.department` llega en `null` | Se consulta `/City/{id}` al abrir el detalle. |
 
-No se inventa información de los festivales: los textos provienen de la API.
+El año estimado no es un año de publicación ni un dato oficial de la siguiente edición. Se conserva sin cambios el contenido descriptivo y la ubicación que proporciona API Colombia, incluso cuando la fuente puede contener inconsistencias. El enunciado exige imagen, título y año de publicación: la imagen genérica y el año estimado son adaptaciones, no un cumplimiento literal del requisito.
 
 ## Créditos de las imágenes
 
 - **Fotografías de festivales:** Wikimedia Commons. El autor, la licencia (CC0, CC BY o CC BY-SA) y el enlace de cada una están en `assets/data/festival-images.json` y se muestran en la ventana de detalle de cada festival.
 - **Imagen genérica** (`generic-festival.svg`): creada para este proyecto.
-- **Imágenes del hero** (`hero.jpeg`, `hero1.jpeg`, `hero2.jpeg`): aportadas por el equipo. Fuente y licencia por confirmar.
+- **Imagen de portada:** Feria de las Flores; Mariaalejandragallego, CC0. [Fuente](https://commons.wikimedia.org/wiki/File:Cuando_pasa_un_silletero,_es_medellin_el_que_pasa.jpg). La imagen también figura en el catálogo de créditos.
+- **Imágenes aportadas por el equipo** (`hero.jpeg`, `hero1.jpeg`, `hero2.jpeg`): se conservan en el repositorio, pero la aplicación ya no las usa y no se incluyen en el ZIP de entrega porque su fuente y licencia no están confirmadas.
+
+## Pruebas automatizadas (opcional)
+
+Con Node.js instalado, ejecuta `npm test` desde la carpeta del proyecto. Las pruebas cubren normalización, año estimado, paginación, filtros, URL/GET con respuestas simuladas y rutas de las fotografías. No sustituyen la prueba en navegador con conexión a la API.
