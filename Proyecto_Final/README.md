@@ -106,7 +106,7 @@ Cada festival trae `id`, `name`, `description`, `month`, `cityId` y `city`.
 
 | Requisito | Limitación de la API | Adaptación |
 | --- | --- | --- |
-| Imagen en cada tarjeta | La API no incluye fotografías | 31 de los 160 festivales tienen una fotografía real del festival con créditos registrados (`assets/data/festival-images.json`), de Wikimedia Commons o Flickr. Solo se usa una foto cuando su título, descripción, categorías o etiquetas la vinculan con ese festival. Otros 20 muestran una fotografía cultural representativa (por ejemplo, la danza, el instrumento o la artesanía que celebran), rotulada «Imagen genérica» porque no es del festival. Los 109 restantes muestran la imagen genérica ilustrada. |
+| Imagen en cada tarjeta | La API no incluye fotografías | 31 de los 160 festivales tienen una fotografía real del festival con créditos registrados (`assets/data/festival-images.json`), de Wikimedia Commons o Flickr. Solo se usa una foto cuando su título, descripción, categorías o etiquetas la vinculan con ese festival. Otros 20 muestran una fotografía cultural representativa (por ejemplo, la danza, el instrumento o la artesanía que celebran), rotulada «Foto representativa» porque no es del festival. Los 109 restantes muestran la imagen genérica ilustrada, rotulada «Imagen genérica». Las fotos del festival llevan la etiqueta «Foto del festival». |
 | Año de publicación | La API solo indica el **mes** de celebración | Se muestra el **año estimado de la próxima celebración**, calculado con el mes y la fecha actual: si el mes ya pasó, es el año siguiente. Se indica como «(estimado)»; no es una fecha oficial. |
 | Textos limpios | Algunos campos traen espacios sobrantes (`"Diciembre "`) | Se limpian con `trim()` antes de mostrar o filtrar. |
 | Departamento | En la lista, `city.department` llega en `null` | Se consulta `/City/{id}` al abrir el detalle. |
@@ -116,7 +116,7 @@ El año estimado no es un año de publicación ni un dato oficial de la siguient
 ## Créditos de las imágenes
 
 - **Fotografías de festivales:** Wikimedia Commons (24) y Flickr (7). El autor, la licencia y el enlace de cada una están en `assets/data/festival-images.json` y se muestran en la ventana de detalle de cada festival. Las licencias son CC0, dominio público, CC BY y CC BY-SA, y cuatro fotos de Flickr tienen licencia no comercial (CC BY-NC o CC BY-NC-SA), compatible con este proyecto académico sin fines de lucro; si el proyecto se usara comercialmente, habría que reemplazarlas. No se usan licencias ND. Las fotos se redujeron a 800 px de ancho como máximo.
-- **Fotografías representativas:** no son del festival, sino de la tradición que celebra. La aplicación las rotula «Imagen genérica» y su ventana de detalle no atribuye la foto al festival, así que los créditos se dan aquí:
+- **Fotografías representativas:** no son del festival, sino de la tradición que celebra. La aplicación las rotula «Foto representativa» y su ventana de detalle indica qué muestran, junto con el autor, la licencia y la fuente. También se listan aquí:
 
 | Id | Festival | Qué muestra | Autor | Licencia | Fuente |
 | --- | --- | --- | --- | --- | --- |

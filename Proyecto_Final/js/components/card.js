@@ -1,6 +1,6 @@
 // Construye una tarjeta de festival a partir de #festival-card-template.
 
-import { getFestivalImage } from '../services/images.js';
+import { getFestivalImage, getImageKind, getImageAlt, IMAGE_KINDS } from '../services/images.js';
 import { cleanText, getNextCelebration } from '../utils/festivals.js';
 
 const template = document.getElementById('festival-card-template');
@@ -31,8 +31,12 @@ export function createFestivalCard(festival) {
 
     const img = card.querySelector('.festival-card__image');
     img.src = image.path;
-    img.alt = image.isGeneric ? `Imagen genérica: no hay fotografía de ${name}` : `Fotografía de ${name}`;
-    card.querySelector('.festival-card__badge').hidden = !image.isGeneric;
+    img.alt = getImageAlt(image, name);
+    const kind = getImageKind(image);
+    const badge = card.querySelector('.festival-card__badge');
+    badge.textContent = IMAGE_KINDS[kind].badge;
+    badge.classList.add(`festival-card__badge--${kind}`);
+    badge.hidden = false;
 
     card.querySelector('.festival-card__description').textContent =
         cleanText(festival.description) || 'Sin descripción disponible.';

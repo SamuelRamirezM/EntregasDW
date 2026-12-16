@@ -585,6 +585,15 @@ a {
     font-weight: 600;
 }
 
+.festival-card__badge--photo {
+    background: var(--color-green-dark);
+}
+
+.festival-card__badge--representative {
+    background: var(--color-gold);
+    color: var(--color-navy-dark);
+}
+
 .festival-card__description {
     display: -webkit-box;
     -webkit-line-clamp: 3;

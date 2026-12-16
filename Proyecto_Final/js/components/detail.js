@@ -1,7 +1,7 @@
 // Ventana modal con el detalle de un festival.
 
 import { fetchCity } from '../services/api.js';
-import { getFestivalImage } from '../services/images.js';
+import { getFestivalImage, getImageKind, getImageAlt } from '../services/images.js';
 import { cleanText } from '../utils/festivals.js';
 import { formatNextCelebration } from './card.js';
 
@@ -29,14 +29,18 @@ function createLink(text, href) {
 }
 
 function renderCredit(image) {
-    if (image.isGeneric) {
+    const kind = getImageKind(image);
+    if (kind === 'generic') {
         fields.credit.textContent = 'Imagen genérica: no hay una fotografía verificada de este festival.';
         return;
     }
 
     const license = image.licenseUrl ? createLink(image.license, image.licenseUrl) : image.license;
+    const intro = kind === 'representative'
+        ? `Foto representativa, no es del festival: ${image.representative}. `
+        : '';
     fields.credit.replaceChildren(
-        `Foto: ${image.author} · `,
+        `${intro}Foto: ${image.author} · `,
         license,
         ' · ',
         createLink(image.sourceName ?? 'Wikimedia Commons', image.source)
@@ -63,7 +67,7 @@ export function openDetail(festival) {
 
     fields.title.textContent = name;
     fields.image.src = image.path;
-    fields.image.alt = image.isGeneric ? `Imagen genérica: no hay fotografía de ${name}` : `Fotografía de ${name}`;
+    fields.image.alt = getImageAlt(image, name);
     renderCredit(image);
 
     fields.month.textContent = cleanText(festival.month);
