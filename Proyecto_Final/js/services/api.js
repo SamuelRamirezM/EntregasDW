@@ -6,7 +6,7 @@ async function getJson(url) {
     let response;
 
     try {
-        response = await fetch(url);
+        response = await fetch(url, { method: 'GET' });
     } catch (error) {
         throw new Error('No hay conexión con la API. Revisa tu conexión a internet.');
     }

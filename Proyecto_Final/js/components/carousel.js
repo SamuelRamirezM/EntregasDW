@@ -37,6 +37,11 @@ function createSlide(festival, position, total) {
 }
 
 function goTo(index) {
+    if (totalSlides === 0) {
+        currentIndex = 0;
+        track.style.transform = '';
+        return;
+    }
     currentIndex = (index + totalSlides) % totalSlides;
     track.style.transform = `translateX(-${currentIndex * 100}%)`;
 
@@ -64,6 +69,7 @@ function stopAutoplay() {
 }
 
 export function renderCarousel(festivals) {
+    stopAutoplay();
     totalSlides = festivals.length;
     carousel.hidden = totalSlides === 0;
 

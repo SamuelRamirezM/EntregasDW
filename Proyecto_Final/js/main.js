@@ -41,29 +41,33 @@ function rememberFestivals(festivals) {
 }
 
 // Sin filtros: paginación real del servidor (pagedList).
-async function getServerPage() {
-    const response = await fetchFestivalPage(state.page, PAGE_SIZE);
+async function getServerPage(page) {
+    const response = await fetchFestivalPage(page, PAGE_SIZE);
     return { items: response.data, totalPages: response.pageCount, totalRecords: response.totalRecords };
 }
 
 // Con filtros: se consulta la API (búsqueda o lista completa) y se pagina en el navegador.
-async function getFilteredPage() {
-    if (!state.filteredResults) {
-        const { keyword } = state.filters;
-        const source = keyword ? await searchFestivals(keyword) : await fetchAllFestivals();
-        state.filteredResults = filterFestivals(source, state.filters);
+async function getFilteredPage(page, filters, requestId) {
+    let results = state.filteredResults;
+    if (!results) {
+        const source = filters.keyword ? await searchFestivals(filters.keyword) : await fetchAllFestivals();
+        results = filterFestivals(source, filters);
+        if (requestId === requestCounter) state.filteredResults = results;
     }
-    return paginate(state.filteredResults, state.page, PAGE_SIZE);
+    return paginate(results, page, PAGE_SIZE);
 }
 
 async function loadCatalog() {
     const requestId = ++requestCounter;
+    const page = state.page;
+    const filters = { ...state.filters };
 
+    hidePagination();
     showStatus('loading');
     grid.setAttribute('aria-busy', 'true');
 
     try {
-        const result = hasActiveFilters() ? await getFilteredPage() : await getServerPage();
+        const result = hasActiveFilters() ? await getFilteredPage(page, filters, requestId) : await getServerPage(page);
 
         // Ignora respuestas antiguas si el usuario ya pidió otra página.
         if (requestId !== requestCounter) {
@@ -83,7 +87,7 @@ async function loadCatalog() {
 
         hideStatus();
         renderPagination(state.page, state.totalPages);
-        updateSummary(`Página ${state.page} de ${state.totalPages} · ${result.totalRecords} festivales`);
+        updateSummary(`Página ${state.page} de ${state.totalPages} · ${result.totalRecords} ${result.totalRecords === 1 ? "festival" : "festivales"}`);
     } catch (error) {
         if (requestId !== requestCounter) {
             return;
@@ -93,7 +97,7 @@ async function loadCatalog() {
         updateSummary('');
         showStatus('error', error.message);
     } finally {
-        grid.removeAttribute('aria-busy');
+        if (requestId === requestCounter) grid.removeAttribute('aria-busy');
     }
 }
 
@@ -122,7 +126,7 @@ function applyFilters() {
 
 function fillCityFilter(festivals) {
     const options = getUniqueCities(festivals).map(({ id, name }) => new Option(name, id));
-    cityFilter.append(...options);
+    cityFilter.replaceChildren(cityFilter.options[0], ...options);
 }
 
 function updateStats(festivals) {

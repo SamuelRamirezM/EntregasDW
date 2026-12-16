@@ -43,14 +43,17 @@ function renderCredit(image) {
     );
 }
 
+let detailRequestId = 0;
+
 async function renderDepartment(cityId) {
+    const requestId = ++detailRequestId;
     fields.department.textContent = 'Cargando...';
 
     try {
         const city = await fetchCity(cityId);
-        fields.department.textContent = cleanText(city.department?.name) || 'No disponible';
+        if (requestId === detailRequestId) fields.department.textContent = cleanText(city.department?.name) || 'No disponible';
     } catch (error) {
-        fields.department.textContent = 'No disponible';
+        if (requestId === detailRequestId) fields.department.textContent = 'No disponible';
     }
 }
 

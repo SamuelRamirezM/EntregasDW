@@ -37,7 +37,8 @@ export function createFestivalCard(festival) {
     card.querySelector('.festival-card__description').textContent =
         cleanText(festival.description) || 'Sin descripción disponible.';
     card.querySelector('.festival-card__month').textContent = cleanText(festival.month);
-    card.querySelector('.festival-card__year').textContent = `${formatNextCelebration(festival.month)} (estimado)`;
+    const next = getNextCelebration(festival.month);
+    card.querySelector('.festival-card__year').textContent = next ? `${formatNextCelebration(festival.month)} (estimado)` : 'Año no disponible';
 
     card.querySelector('.festival-card__button').setAttribute('aria-label', `Ver detalles de ${name}`);
 
