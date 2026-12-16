@@ -20,7 +20,7 @@ Proyecto final de Desarrollo Web 1 (Universidad Nacional de Colombia, 2026-02).
 ## Tecnologías
 
 - HTML5 semántico.
-- CSS3 (`css/styles.css`), tipografía Poppins (Google Fonts).
+- CSS3 (`css/styles.css`), tipografía Plus Jakarta Sans (Google Fonts). El estilo visual (paleta ámbar y pizarra, portada con degradado, filtros en píldora y mes sobre la foto) se adaptó de la propuesta de Samuel Ramírez en la rama `prueba-interfaz`.
 - JavaScript Vanilla con módulos ES (`import`/`export`).
 - Tailwind CSS v4 (`src/output.css`), configurado por el equipo; hoy aporta el reset base de estilos.
 

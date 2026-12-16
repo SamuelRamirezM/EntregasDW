@@ -1,6 +1,9 @@
 /* Colombia Fest: estilos de la aplicación.
    src/output.css (Tailwind) aporta el reset base; este archivo define la identidad visual. */
 
+/* Tipografía de la propuesta visual de la rama prueba-interfaz (Samuel Ramírez). */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 :root {
     --color-navy: #233d4d;
     --color-navy-dark: #172a36;
@@ -924,5 +927,555 @@ a {
         transition: none !important;
         animation-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+/* =====================================================================
+   Estilo visual adaptado de la rama prueba-interfaz (Samuel Ramírez):
+   paleta ámbar y pizarra, portada con degradado, barra de filtros en
+   píldora, mes sobre la foto y tarjetas que se elevan al pasar el ratón.
+   Solo cambia la presentación; el HTML y el JavaScript no se modifican.
+   ===================================================================== */
+
+:root {
+    --color-navy: #0f172a;
+    --color-navy-dark: #020617;
+    --color-green: #059669;
+    --color-green-dark: #047857;
+    --color-gold: #f59e0b;
+    --color-gold-dark: #fbbf24;
+    --color-bg: #f8fafc;
+    --color-text: #1e293b;
+    --color-muted: #64748b;
+    --color-border: #e2e8f0;
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 20px 40px -12px rgba(15, 23, 42, 0.25);
+    --font: 'Plus Jakarta Sans', 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+::selection {
+    background: #fde68a;
+    color: var(--color-navy);
+}
+
+.button {
+    border-radius: var(--radius-sm);
+}
+
+.button--accent:hover {
+    background: var(--color-gold-dark);
+}
+
+.button--ghost {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(4px);
+}
+
+.button--ghost:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.button--outline {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.button--outline:hover {
+    background: #e2e8f0;
+}
+
+/* Encabezado */
+.site-header {
+    background: rgba(248, 250, 252, 0.9);
+    border-bottom-color: transparent;
+}
+
+.site-header__logo {
+    background: var(--color-gold);
+    color: var(--color-navy);
+    font-weight: 800;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.2s;
+}
+
+.site-header__brand:hover .site-header__logo {
+    background: var(--color-gold-dark);
+}
+
+.site-header__name {
+    font-weight: 700;
+    color: var(--color-navy);
+}
+
+.site-header__name strong {
+    color: var(--color-gold);
+}
+
+.site-nav__link {
+    font-size: 0.9rem;
+    color: #475569;
+    transition: color 0.2s;
+}
+
+.site-nav__link:hover {
+    color: #d97706;
+    border-bottom-color: transparent;
+}
+
+/* Portada */
+.hero {
+    align-items: center;
+    box-shadow: var(--shadow-md);
+    background:
+        linear-gradient(90deg, rgba(2, 6, 23, 0.9) 0%, rgba(15, 23, 42, 0.75) 50%, rgba(15, 23, 42, 0.4) 100%),
+        url('../assets/images/festivals/82-feria-de-las-flores.jpg') center / cover no-repeat;
+}
+
+.hero__eyebrow {
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    color: #fcd34d;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+}
+
+.hero__title {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.hero__text {
+    color: #e2e8f0;
+}
+
+.hero__stats {
+    flex-direction: column;
+}
+
+.hero__stat {
+    align-items: center;
+    text-align: center;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+}
+
+.hero__stat-value {
+    color: #fbbf24;
+    font-weight: 800;
+}
+
+/* Encabezados de sección */
+.section-header__eyebrow {
+    color: #d97706;
+}
+
+.section-header__title {
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    color: var(--color-navy);
+    letter-spacing: -0.02em;
+}
+
+/* Carrusel */
+.carousel__viewport {
+    background: var(--color-navy);
+}
+
+.carousel__caption {
+    background: linear-gradient(transparent, rgba(2, 6, 23, 0.9));
+}
+
+.carousel__detail-button {
+    border-radius: var(--radius-sm);
+}
+
+.carousel__button:hover {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-navy);
+}
+
+.carousel__indicator[aria-current="true"] {
+    background: var(--color-gold);
+}
+
+/* Barra de filtros en píldora */
+.catalog-filters {
+    grid-template-columns: minmax(220px, 2fr) minmax(150px, 1fr) minmax(150px, 1fr) auto;
+    align-items: center;
+    gap: 0;
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    border-radius: var(--radius-md);
+    border-color: rgba(226, 232, 240, 0.8);
+    box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.1);
+}
+
+.catalog-filters__field {
+    gap: 0.1rem;
+    padding: 0.25rem 1.25rem;
+}
+
+.catalog-filters__field--search {
+    padding-left: 0;
+}
+
+.catalog-filters__field + .catalog-filters__field {
+    border-left: 1px solid var(--color-border);
+}
+
+.catalog-filters__label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.catalog-filters__input,
+.catalog-filters__select {
+    padding: 0.35rem 0;
+    border: none;
+    background: transparent;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.catalog-filters__input {
+    cursor: text;
+}
+
+.catalog-filters__input:focus,
+.catalog-filters__select:focus {
+    outline: none;
+}
+
+.catalog-filters__field:focus-within {
+    border-radius: var(--radius-sm);
+    box-shadow: inset 0 0 0 2px rgba(245, 158, 11, 0.5);
+}
+
+.catalog-filters__actions {
+    padding-left: 1rem;
+}
+
+.catalog-filters__actions .button--primary {
+    background: var(--color-gold);
+    color: var(--color-navy);
+}
+
+.catalog-filters__actions .button--primary:hover {
+    background: var(--color-gold-dark);
+}
+
+.catalog__summary {
+    font-weight: 500;
+}
+
+/* Estados */
+.status {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.status--error {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.status__spinner {
+    border-color: var(--color-gold);
+    border-top-color: transparent;
+}
+
+/* Tarjetas: foto arriba con el mes encima */
+.card-grid {
+    gap: 1.5rem;
+}
+
+.festival-card {
+    position: relative;
+    border-color: rgba(226, 232, 240, 0.8);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.festival-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.12);
+}
+
+.festival-card__media {
+    order: -1;
+    overflow: hidden;
+}
+
+.festival-card__image {
+    aspect-ratio: 4 / 3;
+    background: #f1f5f9;
+    transition: transform 0.5s;
+}
+
+.festival-card:hover .festival-card__image {
+    transform: scale(1.05);
+}
+
+.festival-card__header {
+    padding: 1.1rem 1.25rem 0;
+}
+
+.festival-card__title {
+    font-weight: 700;
+    color: var(--color-navy);
+    transition: color 0.2s;
+}
+
+.festival-card:hover .festival-card__title {
+    color: #d97706;
+}
+
+.festival-card__month {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(4px);
+    box-shadow: var(--shadow-sm);
+    color: var(--color-navy);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.festival-card__badge {
+    background: rgba(15, 23, 42, 0.85);
+}
+
+.festival-card__badge--photo {
+    background: var(--color-green-dark);
+}
+
+.festival-card__badge--representative {
+    background: var(--color-gold);
+    color: var(--color-navy);
+}
+
+.festival-card__description {
+    margin: 0.6rem 1.25rem 0;
+}
+
+.festival-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem 1.25rem;
+}
+
+.festival-card__year {
+    font-size: 0.8rem;
+}
+
+.festival-card__button {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-sm);
+    background: #f1f5f9;
+    color: var(--color-text);
+    font-size: 0.875rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.festival-card__button:hover {
+    background: var(--color-gold);
+    color: var(--color-navy);
+}
+
+/* Paginación */
+.pagination__button,
+.pagination__page {
+    border-radius: var(--radius-sm);
+    color: #475569;
+}
+
+.pagination__button:hover:not(:disabled),
+.pagination__page:hover {
+    border-color: var(--color-border);
+    background: #f1f5f9;
+}
+
+.pagination__page[aria-current="page"] {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-navy);
+}
+
+/* Acerca de y pie de página */
+.about {
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border-left: none;
+    border-radius: var(--radius-lg);
+    background: var(--color-navy);
+    box-shadow: var(--shadow-md);
+}
+
+.about__title {
+    color: #fff;
+}
+
+.about__text {
+    color: #cbd5e1;
+}
+
+.about a {
+    color: #fbbf24;
+}
+
+.site-footer {
+    background: #fff;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+}
+
+.site-footer__brand {
+    color: var(--color-navy);
+}
+
+.site-footer__brand strong {
+    color: var(--color-gold);
+}
+
+.site-footer a {
+    color: #b45309;
+}
+
+/* Detalle */
+.festival-detail {
+    border-radius: var(--radius-lg);
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+}
+
+.festival-detail::backdrop {
+    background: rgba(2, 6, 23, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.festival-detail__content {
+    padding: 1.75rem 2rem 2rem;
+}
+
+.festival-detail__title {
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    font-weight: 800;
+    color: var(--color-navy);
+    letter-spacing: -0.02em;
+}
+
+.festival-detail__close {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.festival-detail__close:hover {
+    background: #e2e8f0;
+}
+
+.festival-detail__image {
+    border-radius: var(--radius-md);
+}
+
+.festival-detail__meta {
+    gap: 0;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+}
+
+.festival-detail__meta-item {
+    border-radius: 0;
+    background: transparent;
+}
+
+.festival-detail__meta-item + .festival-detail__meta-item {
+    border-left: 1px solid var(--color-border);
+}
+
+.festival-detail__meta-item dt {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.festival-detail__meta-item dd {
+    color: var(--color-navy);
+}
+
+@media (max-width: 1100px) {
+    .catalog-filters {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem 0;
+        padding: 0.75rem;
+    }
+
+    .catalog-filters__field,
+    .catalog-filters__field--search {
+        padding: 0.25rem 0.75rem;
+    }
+
+    .catalog-filters__field--search,
+    .catalog-filters__field:nth-child(2) {
+        border-left: none;
+    }
+
+    .catalog-filters__field--search {
+        border-bottom: 1px solid var(--color-border);
+        padding-bottom: 0.5rem;
+    }
+
+    .catalog-filters__actions {
+        padding: 0.5rem 0 0;
+        border-top: 1px solid #f1f5f9;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero__stats {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 720px) {
+    .site-nav__list {
+        background: var(--color-bg);
+    }
+
+    .catalog-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-filters__field + .catalog-filters__field {
+        border-left: none;
+        border-top: 1px solid var(--color-border);
+        padding-top: 0.5rem;
+    }
+
+    .festival-detail__content {
+        padding: 1.25rem;
+    }
+
+    .festival-detail__meta-item + .festival-detail__meta-item {
+        border-left: none;
+        border-top: 1px solid var(--color-border);
     }
 }
